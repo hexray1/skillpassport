@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — SkillPassport</title>
+<meta name="description" content="Contact SkillPassport. Demo contact form — messages are stored only in your browser until a real inbox exists.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2748%27 fill=%27%2316A34A%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2752%27 text-anchor=%27middle%27%3E%F0%9F%9B%82%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><nav class="nav"><a class="logo" href="index.html"><span class="logo-mark">🛂</span>SkillPassport</a><button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button><div class="nav-links" id="navLinks"><a href="index.html#features">Features</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="about.html">About</a><a class="active" href="contact.html">Contact</a><a href="login.html">Log in</a><a class="nav-cta" href="signup.html">Sign up free</a></div></nav></header>
+<main class="wrap"><section style="padding-top:64px"><div class="section-head"><span class="eyebrow">Contact</span>
+ <h2>Talk to us.</h2><p>Feedback, criticism, hiring-team interest, partnership ideas — all welcome. Honest note below about where this form goes today.</p></div>
+ <div class="auth-card" style="max-width:620px;margin:0 auto">
+ <div class="ok" id="contactOk"></div><div class="err" id="contactErr"></div>
+ <form id="contactForm"><div class="form-grid">
+   <div class="field"><label for="cName">Your name *</label><input id="cName" placeholder="Your name" required></div>
+   <div class="field"><label for="cEmail">Your email *</label><input id="cEmail" type="email" placeholder="you@example.com" required></div>
+   <div class="field span2"><label for="cTopic">Topic</label><select id="cTopic"><option>Feedback</option><option>I'm a hiring manager</option><option>Partnership</option><option>Bug report</option><option>Other</option></select></div>
+   <div class="field span2"><label for="cMsg">Message *</label><textarea id="cMsg" placeholder="Write your message…" required></textarea></div>
+ </div><button class="btn green full" type="submit">Send message</button></form>
+ <div class="note">Demo note: SkillPassport has no live inbox yet, so we won't invent an email address. This form saves your message only in your own browser (localStorage) — it is <b>not</b> transmitted anywhere. When a real contact channel opens, this page will say so.</div>
+ </div></section>
+ <div class="cta-band"><h2>Try the demo meanwhile.</h2><p>Two minutes to a passport with honest evidence labels.</p><a class="btn" href="signup.html">Create my passport →</a></div></main>
+<footer><div class="wrap"><div class="footer-grid"><div><a class="logo" href="index.html"><span class="logo-mark">🛂</span>SkillPassport</a><p style="margin-top:12px;max-width:320px">Verified proof of real work in one link. Idea-stage demo — data stays in your browser; demo data is labelled DEMO. Verification status is never for sale.</p></div><div><b>Product</b><a href="index.html#features">Features</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="dashboard.html">Dashboard</a></div><div><b>Company</b><a href="about.html">About</a><a href="contact.html">Contact</a><a href="signup.html">Sign up</a><a href="login.html">Log in</a></div><div><b>Legal</b><a href="terms.html">Terms of Use</a><a href="privacy.html">Privacy Policy</a><a href="refund.html">Refund Policy</a></div></div><p style="margin-top:28px">© 2026 SkillPassport · All rights reserved · No fake green ticks, ever.</p></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script><script>
+$("contactForm").addEventListener("submit",function(ev){ev.preventDefault();hideBox("contactErr");hideBox("contactOk");
+ var name=$("cName").value.trim(),email=$("cEmail").value.trim(),msg=$("cMsg").value.trim();
+ if(name.length<2){showErr("contactErr","Please enter your name.");return;}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){showErr("contactErr","Please enter a valid email address.");return;}
+ if(msg.length<5){showErr("contactErr","Please write a slightly longer message.");return;}
+ var all=load("sp_contact",[]);all.push({name:name,email:email,topic:$("cTopic").value,message:msg,date:new Date().toISOString()});
+ save("sp_contact",all);$("contactForm").reset();
+ showOk("contactOk","Saved in this browser. Honest reminder: no inbox exists yet, so nothing was transmitted.");toast("Message saved locally (demo).");});
+</script>
+</body></html>
