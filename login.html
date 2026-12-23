@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in — SkillPassport</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><nav class="nav"><a class="logo" href="index.html"><span class="logo-mark">🛂</span>SkillPassport</a>
+<div class="nav-links"><a href="pricing.html">Pricing</a><a href="login.html">Log in</a><a class="nav-cta" href="signup.html">Sign up free</a></div></nav></header>
+<main class="auth-wrap"><div class="auth-card">
+  <h1>Welcome back</h1>
+  <p class="sub">Log in to your passport dashboard, or jump straight in as a demo guest.</p>
+  <div class="err" id="loginErr"></div>
+  <form id="loginForm">
+    <div class="field"><label for="lEmail">Email</label><input id="lEmail" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+    <div class="field"><label for="lPass">Password</label><input id="lPass" type="password" autocomplete="current-password" placeholder="Your demo password" required></div>
+    <button class="btn full" type="submit">Log in → Dashboard</button>
+  </form>
+  <div class="divider">OR</div>
+  <button class="btn secondary full" id="btnGuest" type="button">Continue as demo guest</button>
+  <div class="note">Honest demo note: accounts live only in this browser — there is no server or real authentication yet. A demo guest account is created locally and the labelled DEMO passport (code SP-DEMO01) is loaded so Company Check works instantly.</div>
+  <p class="auth-alt">New here? <a href="signup.html">Create a free account</a></p>
+</div></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+<script>
+if(currentUser())location.replace("dashboard.html");
+$("loginForm").addEventListener("submit",function(ev){ev.preventDefault();hideBox("loginErr");
+  var err=doLogin($("lEmail").value,$("lPass").value);
+  if(err){showErr("loginErr",err);return;}
+  location.href="dashboard.html";});
+$("btnGuest").addEventListener("click",function(){doGuest();location.href="dashboard.html";});
+</script>
+</body></html>
