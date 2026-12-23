@@ -5,1096 +5,120 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SkillPassport — Verified proof of real work in one link</title>
 <meta name="description" content="SkillPassport: one shareable passport of real work proof. Every entry labelled verified, self-claimed, or unverifiable. No fake green ticks.">
-<style>
-:root{
-  --bg:#FAF5EA; --bg2:#FFFDF7; --card:#FFFFFF; --card2:#FFFFFF;
-  --line:#EADFC8; --line2:#DCCBA6;
-  --text:#111111; --muted:#5B5648; --dim:#8A8270;
-  --green:#16A34A; --green2:#15803D; --green-dark:#14532D;
-  --amber:#D97706; --red:#DC2626; --blue:#2563EB;
-  --radius:28px; --shadow:0 24px 60px rgba(90,70,20,.12),0 4px 16px rgba(90,70,20,.06);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:
-  radial-gradient(900px 520px at 85% -5%,rgba(74,222,128,.45),transparent 60%),
-  radial-gradient(760px 460px at -5% 12%,rgba(253,224,171,.75),transparent 58%),
-  radial-gradient(700px 500px at 50% 55%,rgba(187,247,208,.35),transparent 60%),
-  var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;min-height:100vh;overflow-x:hidden}
-a{color:var(--green2);text-decoration:none;font-weight:600}
-a:hover{text-decoration:underline}
-button,input,select,textarea{font:inherit}
-:focus-visible{outline:3px solid rgba(22,163,74,.55);outline-offset:2px}
-.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
-/* Floating pill nav */
-header{position:sticky;top:14px;z-index:50;padding:0 16px;background:transparent;border:0}
-.nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:1100px;margin:0 auto;padding:10px 12px 10px 18px;background:rgba(255,253,247,.82);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(220,203,166,.8);border-radius:999px;box-shadow:0 18px 44px rgba(90,70,20,.14)}
-.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.12rem;color:var(--text);letter-spacing:-.02em}
-.logo:hover{text-decoration:none}
-.logo-mark{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#4ADE80,#16A34A);display:grid;place-items:center;font-size:18px;box-shadow:0 8px 20px rgba(22,163,74,.35)}
-.nav-links{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
-.nav-links button{background:none;border:0;color:var(--muted);padding:9px 14px;border-radius:999px;cursor:pointer;font-weight:700;font-size:.92rem;transition:all .15s}
-.nav-links button:hover{color:var(--text);background:#F3EAD3}
-.nav-links button.active{color:#fff;background:#111}
-#navAuth{background:#111;color:#fff}
-#navAuth:hover{background:#2a2a2a;color:#fff}
-/* Pill buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#111;color:#fff;border:1.5px solid #111;padding:14px 28px;border-radius:999px;font-weight:800;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 14px 30px rgba(17,17,17,.22);font-size:1rem}
-.btn:hover{transform:translateY(-2px);box-shadow:0 18px 36px rgba(17,17,17,.26)}
-.btn.secondary{background:#fff;color:#111;border:1.5px solid #E3D5B8;box-shadow:0 10px 24px rgba(90,70,20,.10)}
-.btn.danger{background:#FFF1F1;color:var(--red);border:1.5px solid #F5B5B5;box-shadow:none}
-.btn.small{padding:8px 16px;font-size:.86rem}
-.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
-/* Hero */
-.hero{position:relative;padding:84px 0 40px;text-align:center}
-.blob{position:absolute;border-radius:50%;filter:blur(46px);pointer-events:none;z-index:0}
-.blob.b1{width:420px;height:420px;background:rgba(74,222,128,.55);top:-90px;right:-70px}
-.blob.b2{width:340px;height:340px;background:rgba(253,224,71,.5);top:60px;left:-110px}
-.blob.b3{width:260px;height:260px;background:rgba(134,239,172,.6);bottom:-60px;right:22%}
-.hero>*{position:relative;z-index:1}
-.badge{display:inline-block;background:#fff;border:1.5px solid #CDEBCB;color:var(--green-dark);padding:8px 18px;border-radius:999px;font-size:.84rem;font-weight:800;box-shadow:0 8px 22px rgba(22,163,74,.14)}
-.hero h1{font-size:clamp(2.9rem,7.5vw,5.4rem);font-weight:900;line-height:1.02;letter-spacing:-.04em;margin:26px auto 20px;max-width:900px;color:#0A0A0A}
-.hero h1 .accent{background:linear-gradient(92deg,#16A34A,#65A30D 55%,#EAB308);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.sub{color:var(--muted);font-size:clamp(1.05rem,2.2vw,1.28rem);max-width:700px;margin:0 auto 32px}
-.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.hero-note{color:var(--dim);font-size:.9rem;margin-top:18px;font-weight:600}
-.trust-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
-.trust-chip{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:9px 18px;font-size:.88rem;color:var(--muted);font-weight:600;box-shadow:0 8px 20px rgba(90,70,20,.07)}
-.trust-chip b{color:var(--text)}
-/* Product UI mockup (pure HTML/CSS) */
-.mockup{max-width:780px;margin:52px auto 6px;text-align:left;background:#fff;border:1.5px solid #EFE3C8;border-radius:32px;box-shadow:0 40px 90px rgba(90,70,20,.20),0 8px 24px rgba(90,70,20,.08);padding:26px;position:relative;transform:rotate(-.4deg)}
-.mockup::before{content:"LIVE PRODUCT PREVIEW · DEMO DATA";position:absolute;top:-14px;left:30px;background:#111;color:#fff;font-size:.68rem;font-weight:900;letter-spacing:.12em;padding:6px 14px;border-radius:999px}
-.mock-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding-bottom:18px;border-bottom:1.5px dashed var(--line)}
-.mock-avatar{width:64px;height:64px;border-radius:22px;background:linear-gradient(135deg,#4ADE80,#15803D);display:grid;place-items:center;font-size:1.45rem;font-weight:900;color:#052E12}
-.mock-head h3{font-size:1.3rem;letter-spacing:-.02em}
-.mock-head p{color:var(--muted);font-size:.92rem}
-.mock-score{margin-left:auto;text-align:center;background:linear-gradient(150deg,#DCFCE7,#FEF9C3);border-radius:22px;padding:12px 20px}
-.mock-score .n{font-size:1.8rem;font-weight:900;line-height:1}
-.mock-score .l{font-size:.72rem;font-weight:800;letter-spacing:.08em;color:var(--muted)}
-.mock-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#FFFDF7;border:1.5px solid #F1E7CF;border-radius:20px;padding:14px 16px;margin-top:12px}
-.mock-row .t{flex:1;min-width:200px;font-weight:750}
-.mock-row .t small{display:block;color:var(--dim);font-weight:600}
-.mock-meter{height:12px;background:#F3EAD3;border-radius:999px;overflow:hidden;display:flex;margin-top:18px}
-.mock-meter i{display:block;height:100%}
-.cap-strip{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:34px 0 4px}
-.cap-pill{background:#111;color:#fff;border-radius:999px;padding:10px 20px;font-weight:800;font-size:.9rem}
-.cap-pill.alt{background:#DCFCE7;color:#14532D}
-.cap-pill.alt2{background:#FEF3C7;color:#92400E}
-.cap-pill.alt3{background:#FFE4E6;color:#881337}
-.cap-pill.alt4{background:#DBEAFE;color:#1E3A8A}
-/* Sections */
-section.block{padding:64px 0 10px}
-.sec-head{max-width:740px;margin-bottom:32px}
-.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
-.kicker{display:inline-block;background:#DCFCE7;color:#14532D;font-weight:900;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
-.sec-head h2{font-size:clamp(2rem,4.4vw,3.1rem);font-weight:900;letter-spacing:-.03em;line-height:1.08;margin:16px 0 12px}
-.sec-head p{color:var(--muted);font-size:1.06rem}
-.grid{display:grid;gap:20px}
-.grid.c3{grid-template-columns:repeat(3,1fr)}
-.grid.c2{grid-template-columns:repeat(2,1fr)}
-.grid.c4{grid-template-columns:repeat(4,1fr)}
-@media(max-width:900px){.grid.c3,.grid.c4{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:640px){.grid.c3,.grid.c2,.grid.c4{grid-template-columns:1fr}.hero{padding:52px 0 26px}.nav{border-radius:28px}.mockup{padding:20px;transform:none}}
-/* Bento */
-.bento .card:nth-child(1){background:linear-gradient(150deg,#DCFCE7,#F0FDF4)}
-.bento .card:nth-child(2){background:linear-gradient(150deg,#FEF3C7,#FFFBEB)}
-.bento .card:nth-child(3){background:linear-gradient(150deg,#FFE4E6,#FFF1F2)}
-.bento .card:nth-child(4){background:linear-gradient(150deg,#DBEAFE,#EFF6FF)}
-@media(min-width:901px){
-  .grid.c3.bento .card:nth-child(1){grid-column:span 2}
-  .grid.c4.bento{grid-template-columns:repeat(4,1fr)}
-  .grid.c4.bento .card:nth-child(1){grid-column:span 2}
-  .grid.c4.bento .card:nth-child(4){grid-column:span 2}
-}
-.card{background:var(--card);border:1.5px solid #F0E4CB;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
-.card h3{margin-bottom:8px;font-size:1.14rem;letter-spacing:-.01em}
-.card p{color:var(--muted);font-size:.97rem}
-.icon{width:52px;height:52px;border-radius:18px;background:#fff;display:grid;place-items:center;font-size:24px;margin-bottom:16px;box-shadow:0 10px 24px rgba(90,70,20,.12)}
-.step-num{width:40px;height:40px;border-radius:50%;background:#111;color:#fff;font-weight:900;display:grid;place-items:center;margin-bottom:16px}
-/* Colorful status pills */
-.label{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:999px;font-size:.77rem;font-weight:900;letter-spacing:.01em;border:1.5px solid}
-.label.verified{color:#14532D;border-color:#86EFAC;background:#DCFCE7}
-.label.self-claimed{color:#92400E;border-color:#FCD34D;background:#FEF3C7}
-.label.unverifiable{color:#881337;border-color:#FDA4AF;background:#FFE4E6}
-.label.demo{color:#1E3A8A;border-color:#93C5FD;background:#DBEAFE}
-/* Forms */
-label.field{display:block;font-weight:800;font-size:.92rem;margin-bottom:16px}
-label.field span.hint{display:block;font-weight:500;color:var(--dim);font-size:.83rem;margin-top:2px}
-input[type=text],input[type=email],input[type=password],input[type=url],input[type=date],input[type=search],select,textarea{width:100%;margin-top:7px;background:#FFFDF7;border:1.5px solid #E3D5B8;color:var(--text);border-radius:16px;padding:13px 16px;transition:border-color .15s,box-shadow .15s}
-input:focus,select:focus,textarea:focus{border-color:#4ADE80;box-shadow:0 0 0 4px rgba(74,222,128,.22);outline:none}
-textarea{resize:vertical;min-height:78px}
-input::placeholder,textarea::placeholder{color:var(--dim)}
-.err{display:none;background:#FFF1F2;border:1.5px solid #FDA4AF;color:#881337;border-radius:16px;padding:12px 16px;font-size:.92rem;margin-bottom:16px;font-weight:600}
-.err.show{display:block}
-.ok{display:none;background:#F0FDF4;border:1.5px solid #86EFAC;color:#14532D;border-radius:16px;padding:12px 16px;font-size:.92rem;margin-bottom:16px;font-weight:600}
-.ok.show{display:block}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:640px){.form-row{grid-template-columns:1fr}}
-.view{display:none}
-.view.active{display:block;animation:fade .3s ease}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-/* Dashboard / tool white cards */
-.stat{background:#fff;border:1.5px solid #F0E4CB;border-radius:24px;padding:22px;box-shadow:var(--shadow)}
-.stat .num{font-size:2.1rem;font-weight:900;letter-spacing:-.03em}
-.stat .lbl{color:var(--muted);font-size:.88rem;font-weight:700}
-.meter{height:12px;background:#F3EAD3;border-radius:999px;overflow:hidden;display:flex;margin:10px 0 8px}
-.meter i{display:block;height:100%}
-.meter .mv{background:linear-gradient(90deg,#22C55E,#4ADE80)} .meter .ms{background:#F59E0B} .meter .mu{background:#F43F5E}
-.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.86rem;color:var(--muted);font-weight:600}
-.passport-head{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
-.avatar{width:76px;height:76px;border-radius:26px;background:linear-gradient(135deg,#4ADE80,#15803D);display:grid;place-items:center;font-size:1.8rem;font-weight:900;color:#052E12;flex-shrink:0;box-shadow:0 14px 30px rgba(22,163,74,.3)}
-.code-chip{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#111;color:#A7F3C9;border:0;padding:7px 14px;border-radius:999px;font-weight:800;letter-spacing:.06em;font-size:.88rem}
-.entry{border:1.5px solid #F1E7CF;border-radius:22px;padding:20px;background:#FFFDF7;margin-bottom:14px}
-.entry-top{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
-.entry h4{font-size:1.04rem;flex:1;min-width:180px;letter-spacing:-.01em}
-.entry .meta{color:var(--dim);font-size:.86rem;margin:5px 0;font-weight:600}
-.entry p{color:var(--muted);font-size:.95rem}
-.entry .how{font-size:.87rem;color:var(--muted);background:#FAF5EA;border-radius:14px;padding:10px 14px;margin-top:12px}
-.entry-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.empty{text-align:center;padding:48px 22px;border:2px dashed #E3D5B8;border-radius:var(--radius);color:var(--muted);background:rgba(255,255,255,.6)}
-.empty .big{font-size:2.4rem;margin-bottom:12px}
-.empty h3{color:var(--text);margin-bottom:6px}
-.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
-.toolbar input[type=search]{flex:1;min-width:180px;margin-top:0;width:auto;border-radius:999px}
-.toolbar select{width:auto;margin-top:0}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.tabs button{background:#fff;border:1.5px solid var(--line);color:var(--muted);padding:10px 18px;border-radius:999px;cursor:pointer;font-weight:800;font-size:.9rem}
-.tabs button.active{background:#111;color:#fff;border-color:#111}
-/* Pricing / FAQ */
-.price{font-size:2.4rem;font-weight:900;letter-spacing:-.03em;margin:12px 0 2px}
-.price small{font-size:.95rem;color:var(--muted);font-weight:600}
-ul.tick{list-style:none;margin:18px 0}
-ul.tick li{padding:7px 0 7px 30px;position:relative;color:var(--muted);font-size:.96rem}
-ul.tick li::before{content:"✓";position:absolute;left:0;top:6px;width:20px;height:20px;border-radius:50%;background:#DCFCE7;color:#15803D;font-weight:900;font-size:.72rem;display:grid;place-items:center}
-ul.tick li.no::before{content:"✕";background:#F3EAD3;color:var(--dim)}
-.popular{background:linear-gradient(165deg,#14532D,#166534 55%,#15803D);color:#fff;border:0;position:relative;transform:scale(1.03);box-shadow:0 36px 80px rgba(20,83,45,.38)}
-.popular h3,.popular .price{color:#fff}
-.popular p,.popular ul.tick li,.popular .price small{color:#BBF7D0}
-.popular ul.tick li::before{background:rgba(255,255,255,.2);color:#fff}
-.popular .btn{background:#fff;color:#14532D;border-color:#fff}
-@media(max-width:900px){.popular{transform:none}}
-.pop-tag{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:#FDE047;color:#713F12;font-size:.74rem;font-weight:900;padding:6px 16px;border-radius:999px;letter-spacing:.08em;box-shadow:0 10px 22px rgba(0,0,0,.18);white-space:nowrap}
-details.faq{background:#fff;border:1.5px solid #F0E4CB;border-radius:24px;padding:20px 26px;margin-bottom:14px;box-shadow:0 14px 34px rgba(90,70,20,.07)}
-details.faq summary{cursor:pointer;font-weight:850;font-size:1.02rem;list-style:none;display:flex;justify-content:space-between;gap:14px}
-details.faq summary::-webkit-details-marker{display:none}
-details.faq summary::after{content:"+";width:30px;height:30px;flex-shrink:0;border-radius:50%;background:#DCFCE7;color:#14532D;display:grid;place-items:center;font-weight:900;transition:transform .2s}
-details.faq[open] summary::after{transform:rotate(45deg)}
-details.faq p{color:var(--muted);margin-top:12px;font-size:.97rem}
-/* Final CTA */
-.final-cta{margin:76px 0 30px;background:linear-gradient(130deg,#14532D,#16A34A 45%,#84CC16 80%,#EAB308);border-radius:40px;padding:64px 36px;text-align:center;color:#fff;box-shadow:0 40px 90px rgba(22,163,74,.35);position:relative;overflow:hidden}
-.final-cta h2{font-size:clamp(2.1rem,5vw,3.6rem);font-weight:900;letter-spacing:-.035em;line-height:1.05;max-width:760px;margin:0 auto 16px}
-.final-cta p{color:#DCFCE7;font-size:1.1rem;max-width:560px;margin:0 auto 30px}
-.final-cta .btn{background:#fff;color:#14532D;border-color:#fff}
-.final-cta .btn.secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.7);box-shadow:none}
-.stars{display:flex;gap:4px}
-.stars button{background:none;border:0;font-size:1.8rem;cursor:pointer;color:#E3D5B8;padding:2px;line-height:1}
-.stars button.on{color:#F59E0B}
-.star-show{color:#F59E0B;letter-spacing:2px}
-.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,90px);background:#111;border:0;color:#fff;padding:15px 26px;border-radius:999px;font-weight:750;z-index:120;transition:transform .3s;box-shadow:0 24px 50px rgba(0,0,0,.3);max-width:92vw;text-align:center}
-.toast.show{transform:translate(-50%,0)}
-footer{border-top:1.5px solid var(--line);padding:40px 0 110px;color:var(--dim);font-size:.9rem;margin-top:44px}
-.notice{background:#EFF6FF;border:1.5px solid #BFDBFE;border-radius:20px;padding:15px 20px;font-size:.93rem;color:#1E3A8A;margin-bottom:20px}
-.hidden{display:none!important}
-.mt{margin-top:20px}.mb{margin-bottom:20px}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.spacer{flex:1}
-h2.page{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:900;letter-spacing:-.035em;margin:44px 0 10px}
-p.page-sub{color:var(--muted);margin-bottom:28px;max-width:720px;font-size:1.05rem}
-/* Mobile sticky bottom CTA */
-.sticky-cta{display:none}
-@media(max-width:760px){
-  .sticky-cta{display:flex;gap:10px;position:fixed;left:14px;right:14px;bottom:14px;z-index:90;background:rgba(255,253,247,.88);backdrop-filter:blur(14px);border:1.5px solid #EFE3C8;border-radius:999px;padding:8px;box-shadow:0 24px 54px rgba(90,70,20,.24)}
-  .sticky-cta .btn{flex:1;padding:13px 10px;font-size:.94rem}
-  .toast{bottom:92px}
-}
-/* Reveal animations */
-@keyframes revealUp{from{opacity:0;transform:translateY(34px) scale(.985)}to{opacity:1;transform:none}}
-.hero h1,.hero .sub,.hero-cta,.badge{animation:revealUp .8s cubic-bezier(.2,.7,.2,1) both}
-.hero .sub{animation-delay:.12s}.hero-cta{animation-delay:.22s}.mockup{animation:revealUp .9s .3s cubic-bezier(.2,.7,.2,1) both}
-@supports (animation-timeline:view()){
-  .card,details.faq,.sec-head,.final-cta,.stat{animation:revealUp .7s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% entry 55%}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .mockup,.popular{transform:none!important}
-}
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<header>
-  <div class="wrap nav">
-    <a class="logo" href="#/home" data-nav="home"><span class="logo-mark">🛂</span> SkillPassport</a>
-    <nav class="nav-links" aria-label="Main">
-      <button data-nav="home">Home</button>
-      <button data-nav="tool">My Passport</button>
-      <button data-nav="check">Company Check</button>
-      <button data-nav="dashboard">Dashboard</button>
-      <button data-nav="settings">Settings</button>
-      <button data-nav="auth" id="navAuth">Login / Sign up</button>
-    </nav>
+<header><nav class="nav">
+  <a class="logo" href="index.html"><span class="logo-mark">🛂</span>SkillPassport</a>
+  <div class="nav-links">
+    <a href="#problem">Problem</a><a href="#how">How it works</a><a href="pricing.html">Pricing</a><a href="#faq">FAQ</a>
+    <a href="login.html">Log in</a><a class="nav-cta" href="signup.html">Sign up free</a>
   </div>
-</header>
-
+</nav></header>
 <main class="wrap">
-
-<!-- ============ HOME ============ -->
-<div class="view" id="view-home">
   <div class="hero">
-    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
-    <span class="badge">Idea-stage MVP · Honest labels · No fake green ticks</span>
-    <h1>Verified proof of real work, <span class="accent">in one link.</span></h1>
-    <p class="sub">Resumes are claims. A SkillPassport is evidence — every work entry is labelled <b>verified</b>, <b>self-claimed</b>, or <b>unverifiable</b>, so companies can see in minutes what is real and what still needs checking.</p>
+    <span class="badge">● Idea-stage demo · No fake green ticks, ever</span>
+    <h1>Proof of real work,<br><span class="accent">not resume claims.</span></h1>
+    <p class="sub">One shareable SkillPassport link. Every entry is labelled <b>verified</b>, <b>self-claimed</b>, or <b>unverifiable</b> — so a hiring manager sees in minutes what is real, what is claimed, and what could not be checked.</p>
     <div class="hero-cta">
-      <button class="btn" data-nav="tool">Create my passport →</button>
-      <button class="btn secondary" data-nav="check">I'm hiring — check a passport</button>
+      <a class="btn green" href="signup.html">Create my passport →</a>
+      <a class="btn secondary" href="login.html">Try the demo guest</a>
     </div>
-    <p class="hero-note">Free for candidates. Demo runs fully in your browser — data stays on this device.</p>
+    <p class="hero-note">Free for candidates · Demo runs fully in your browser · Verification status is never for sale</p>
     <div class="trust-row">
-      <span class="trust-chip"><b>3</b> honest proof labels</span>
-      <span class="trust-chip"><b>0</b> paid “verified” badges — ever</span>
-      <span class="trust-chip"><b>1</b> shareable passport code</span>
-      <span class="trust-chip">Try demo code <b>SP-DEMO01</b></span>
+      <span class="trust-chip"><b>3 labels</b> on every entry</span>
+      <span class="trust-chip"><b>1 code</b> companies check by</span>
+      <span class="trust-chip"><b>0</b> paid “verified” badges</span>
     </div>
-    <div class="mockup" aria-label="SkillPassport product preview with demo data">
+    <div class="mockup" aria-label="Demo passport preview">
       <div class="mock-head">
         <div class="mock-avatar">DC</div>
-        <div><h3>Demo Candidate <span class="label demo">DEMO</span></h3><p>Frontend Developer · React · Code <b>SP-DEMO01</b></p></div>
-        <div class="mock-score"><div class="n">68</div><div class="l">EVIDENCE /100</div></div>
+        <div><h3>Demo Candidate (DEMO)</h3><p>Frontend Developer · React · Demo City</p></div>
+        <div class="mock-score"><b>65</b><span>EVIDENCE / 100</span></div>
       </div>
-      <div class="mock-row"><div class="t">Shipped e-commerce storefront<small>React · Project · proof link attached</small></div><span class="label verified">● Verified · proof linked</span></div>
-      <div class="mock-row"><div class="t">JavaScript certificate<small>Credential · issuer verification page</small></div><span class="label verified">● Verified · proof linked</span></div>
-      <div class="mock-row"><div class="t">Led a 3-person hackathon team<small>Leadership · no independent proof yet</small></div><span class="label self-claimed">● Self-claimed</span></div>
-      <div class="mock-row"><div class="t">Internal dashboard, previous employer<small>Data Viz · no public artifact</small></div><span class="label unverifiable">● Unverifiable</span></div>
-      <div class="mock-meter"><i style="width:50%;background:linear-gradient(90deg,#22C55E,#4ADE80)"></i><i style="width:25%;background:#F59E0B"></i><i style="width:25%;background:#F43F5E"></i></div>
-      <div class="legend" style="margin-top:8px"><span>● 2 verified</span><span>● 1 self-claimed</span><span>● 1 unverifiable</span><span>★ 4.0 company rating (DEMO)</span></div>
-    </div>
-    <div class="cap-strip" aria-label="Honest capabilities">
-      <span class="cap-pill">🛂 One shareable passport code</span>
-      <span class="cap-pill alt">● Verified = proof linked</span>
-      <span class="cap-pill alt2">● Self-claimed stays visible</span>
-      <span class="cap-pill alt3">● Unverifiable never hidden</span>
-      <span class="cap-pill alt4">🏢 Company check + ratings</span>
-      <span class="cap-pill">₹0 for candidates</span>
+      <div class="meter"><i class="mv" style="width:50%"></i><i class="ms" style="width:25%"></i><i class="mu" style="width:25%"></i></div>
+      <p style="font-weight:700;font-size:.92rem">2 verified · 1 self-claimed · 1 unverifiable</p>
+      <div class="entry"><h4>Shipped e-commerce storefront (fictional example)</h4><div class="meta"><span class="label verified">● Verified · proof linked</span><span>React</span><span>Project</span></div></div>
+      <div class="entry"><h4>Led a 3-person hackathon team (fictional example)</h4><div class="meta"><span class="label self-claimed">● Self-claimed</span><span>Leadership</span><span>Project</span></div></div>
+      <div class="entry"><h4>Internal dashboard at previous employer (fictional example)</h4><div class="meta"><span class="label unverifiable">● Unverifiable</span><span>Data Viz</span><span>Employment</span></div></div>
     </div>
   </div>
 
-  <section class="block" id="problem">
-    <div class="sec-head">
-      <div class="kicker">The problem</div>
-      <h2>Resumes lie, and everyone knows it</h2>
-      <p>There is no cheap, honest way to check what a candidate actually did — so hiring becomes guesswork for both sides.</p>
-    </div>
-    <div class="grid c3 bento">
-      <div class="card"><div class="icon">🎭</div><h3>Inflated claims</h3><p>Titles, skills and project claims get inflated because companies rarely have a fast way to verify them.</p></div>
-      <div class="card"><div class="icon">⏳</div><h3>Slow, costly screening</h3><p>Hiring teams spend hours screening and chasing references — and still end up guessing.</p></div>
-      <div class="card"><div class="icon">🫥</div><h3>Honest work gets lost</h3><p>Certificates are scattered, screenshots are easy to fake, and real work drowns in the same pile as inflated claims.</p></div>
-    </div>
-  </section>
-
-  <section class="block" id="how">
-    <div class="sec-head center">
-      <div class="kicker">How it works</div>
-      <h2>Evidence, not bullet points</h2>
-      <p>Four steps from scattered proof to one link a hiring manager can actually trust — because the unchecked parts stay visibly unchecked.</p>
-    </div>
-    <div class="grid c4 bento">
-      <div class="card"><div class="step-num">1</div><h3>Create your passport</h3><p>Add your name and role. You get a unique passport code like <b>SP-7K2QX9</b>.</p></div>
-      <div class="card"><div class="step-num">2</div><h3>Add work entries</h3><p>Shipped projects, credentials, live URLs — each with a proof link and a “how this was checked” note.</p></div>
-      <div class="card"><div class="step-num">3</div><h3>Every entry gets a label</h3><p><span class="label verified">● Verified</span> <span class="label self-claimed">● Self-claimed</span> <span class="label unverifiable">● Unverifiable</span><br><br>“Verified” requires a proof link. No proof, no green label.</p></div>
-      <div class="card"><div class="step-num">4</div><h3>Companies check in minutes</h3><p>Enter the passport code, see the evidence strength, gaps, and the questions worth asking in the interview.</p></div>
-    </div>
-    <div class="notice mt"><b>Honesty rule:</b> in this browser demo, labels are declared by the passport owner and “verified” means a proof link is attached for anyone to re-check. SkillPassport does not independently verify entries in the demo, and verification status will never be for sale.</div>
-  </section>
-
-  <section class="block" id="live-tool">
-    <div class="sec-head">
-      <div class="kicker">Live tool</div>
-      <h2>Try it right now — no sign-up needed to explore</h2>
-      <p>Create a passport, add entries, then open the public view or run a company check with the code. Everything saves in your browser (localStorage).</p>
-    </div>
-    <div class="grid c2">
-      <div class="card">
-        <h3>👤 For candidates</h3>
-        <p class="mb">Build a passport in under two minutes. Share the code on applications and your profile.</p>
-        <div class="row"><button class="btn" data-nav="tool">Open passport builder</button><button class="btn secondary" id="btnLoadDemo">Load DEMO passport</button></div>
-      </div>
-      <div class="card">
-        <h3>🏢 For companies</h3>
-        <p class="mb">Have a candidate's passport code? Check the evidence summary before the interview.</p>
-        <div class="row"><button class="btn" data-nav="check">Open company check</button><button class="btn secondary" id="btnDemoCheck">Check DEMO code SP-DEMO01</button></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="pricing">
-    <div class="sec-head center">
-      <div class="kicker">Pricing</div>
-      <h2>Free for candidates. Companies pay for checks.</h2>
-      <p>Planned pricing — a hypothesis being tested, not live billing. Nothing is charged in this demo.</p>
-    </div>
+  <section id="problem">
+    <div class="section-head"><span class="eyebrow">The problem</span><h2>Resumes lie. Everyone knows it.</h2>
+    <p>Candidates inflate claims because checking is expensive. Honest candidates with real work get lost in the same pile.</p></div>
     <div class="grid c3">
-      <div class="card">
-        <h3>Candidate</h3><div class="price">₹0 <small>/ forever</small></div>
-        <ul class="tick"><li>One public passport + code</li><li>Unlimited work entries</li><li>Honest proof labels</li><li class="no">Paid “verified” badge (never sold)</li></ul>
-        <button class="btn secondary" data-nav="tool" style="width:100%">Start free</button>
-      </div>
-      <div class="card popular"><span class="pop-tag">PLANNED</span>
-        <h3>Company Check</h3><div class="price">Per check <small>/ planned</small></div>
-        <ul class="tick"><li>Structured evidence summary</li><li>Gap &amp; interview-question report</li><li>Rating history per passport</li><li>Bulk checks for hiring rounds</li></ul>
-        <button class="btn" data-nav="check" style="width:100%">Try a check free (demo)</button>
-      </div>
-      <div class="card">
-        <h3>Company Pro</h3><div class="price">Subscription <small>/ planned</small></div>
-        <ul class="tick"><li>Everything in Company Check</li><li>ATS-friendly exports</li><li>Team seats for recruiters</li><li class="no">Boosting or hiding weak entries</li></ul>
-        <button class="btn secondary" id="btnWaitlist" style="width:100%">Join waitlist (demo)</button>
-      </div>
+      <div class="card"><div class="icon">🎭</div><h3>Inflated claims</h3><p>Titles, skills and projects get padded because there is no cheap way for a company to check any of it.</p></div>
+      <div class="card"><div class="icon">⏳</div><h3>Slow, guessy hiring</h3><p>Teams spend hours screening and calling references — and still end up guessing. Bad hires and wrong rejections follow.</p></div>
+      <div class="card"><div class="icon">🧩</div><h3>Scattered badges</h3><p>Certificates live across platforms, easy to screenshot, hard to verify, rarely tied to actual work output.</p></div>
     </div>
   </section>
 
-  <section class="block" id="faq">
-    <div class="sec-head"><div class="kicker">FAQ</div><h2>Straight answers</h2></div>
-    <details class="faq"><summary>What do the three labels mean?</summary><p><b>Verified</b> — a proof link is attached (live project, issuer verification page, public repo) that anyone can re-check. <b>Self-claimed</b> — the owner states it, but no independent proof is attached. <b>Unverifiable</b> — it could not be checked (e.g. internal company work with no public artifact). Unchecked items stay visibly unchecked — that is the point.</p></details>
-    <details class="faq"><summary>Can I buy a “verified” label?</summary><p>No — never. If verification can be bought, the passport is worthless. Paid plans only add reporting and workflow features; they never change a label.</p></details>
-    <details class="faq"><summary>Is this demo really verifying my entries?</summary><p>No. This is a browser-only MVP demo. Labels are declared by you, “verified” requires attaching a proof link, and all data stays in your browser's localStorage. Independent verification against issuers/platforms is the product roadmap, not a claim about this demo.</p></details>
-    <details class="faq"><summary>Where is my data stored?</summary><p>Only in this browser (localStorage). Demo account browser me save hota hai — clearing browser data deletes it. Use Settings → Export to keep a JSON backup.</p></details>
-    <details class="faq"><summary>How does a company check a passport?</summary><p>The candidate shares their passport code (e.g. SP-7K2QX9). The company enters it in Company Check and sees the evidence breakdown, rating summary, gaps, and suggested interview questions.</p></details>
-    <details class="faq"><summary>Does SkillPassport have users or revenue yet?</summary><p>Honestly: no. This is an idea-stage MVP built to test demand. No fake users, no fake testimonials, no inflated numbers — anywhere.</p></details>
+  <section id="how">
+    <div class="section-head"><span class="eyebrow">How it works</span><h2>Evidence first. Labels always.</h2>
+    <p>Build a passport, attach proof, share one code. Companies check before the interview — not after the bad hire.</p></div>
+    <div class="grid c3">
+      <div class="card"><div class="icon">1️⃣</div><h3>Build your passport</h3><p>Add work entries — projects, credentials, employment — each with a proof link where one exists.</p></div>
+      <div class="card"><div class="icon">2️⃣</div><h3>Every entry gets a label</h3><p><span class="label verified">● Verified</span> <span class="label self-claimed">● Self-claimed</span> <span class="label unverifiable">● Unverifiable</span><br><br>Unchecked stays visibly unchecked. Nothing is quietly upgraded.</p></div>
+      <div class="card"><div class="icon">3️⃣</div><h3>Company checks by code</h3><p>Share your passport code (like <b>SP-DEMO01</b>). The company sees the evidence mix, ratings, and interview questions worth asking.</p></div>
+    </div>
   </section>
 
-  <div class="final-cta">
-    <h2>Stop sending claims.<br>Start sending proof.</h2>
-    <p>Create your free passport in two minutes — or check a candidate's evidence before the interview. Honest labels, always.</p>
-    <div class="hero-cta">
-      <button class="btn" data-nav="tool">Create my passport →</button>
-      <button class="btn secondary" data-nav="check">Check a passport</button>
+  <section>
+    <div class="section-head"><span class="eyebrow">Inside the passport</span><h2>Built for trust, not decoration.</h2></div>
+    <div class="bento">
+      <div class="card wide"><div class="icon">📊</div><h3>Evidence score, honestly computed</h3><p>Verified entries count fully, self-claimed count partially, unverifiable count zero. The mix bar shows exactly why the score is what it is — no black box.</p></div>
+      <div class="card"><div class="icon">🔗</div><h3>Proof links</h3><p>Live deployments, repos, issuer verification pages with credential IDs — things anyone can re-open and re-check.</p></div>
+      <div class="card"><div class="icon">⭐</div><h3>Company ratings</h3><p>Companies that checked a passport can rate it. Ratings sit next to the evidence, never instead of it.</p></div>
+      <div class="card wide"><div class="icon">🚫</div><h3>Trust rules that don't bend</h3><p>No paid “verified” badges. No boosting. If verification can be bought, the passport is worthless — so it never is.</p></div>
     </div>
-  </div>
-</div>
+  </section>
 
-<!-- ============ TOOL / MY PASSPORT ============ -->
-<div class="view" id="view-tool">
-  <h2 class="page">My Passport</h2>
-  <p class="page-sub">Create a passport, add work entries with honest proof labels, then share the code. Saved in this browser only.</p>
-  <div class="notice" id="toolAuthNote"></div>
-
-  <div class="grid c2">
-    <div class="card">
-      <h3 id="passportFormTitle">Create passport</h3>
-      <div class="err" id="passportErr" role="alert"></div>
-      <div class="ok" id="passportOk"></div>
-      <form id="passportForm" novalidate>
-        <label class="field">Full name<input type="text" id="pName" placeholder="e.g. Aarav Sharma" maxlength="80" required></label>
-        <label class="field">Role / headline<input type="text" id="pRole" placeholder="e.g. Frontend Developer · React" maxlength="100" required></label>
-        <label class="field">Location <span class="hint">Optional, city level is enough</span><input type="text" id="pLocation" placeholder="e.g. Guwahati, Assam" maxlength="80"></label>
-        <label class="field">Short bio <span class="hint">Optional, 1–2 lines</span><textarea id="pBio" maxlength="300" placeholder="What do you build? What proof is in this passport?"></textarea></label>
-        <div class="row">
-          <button class="btn" type="submit" id="passportSubmit">Create passport</button>
-          <button class="btn secondary hidden" type="button" id="passportCancelEdit">Cancel edit</button>
-        </div>
-      </form>
+  <section>
+    <div class="section-head"><span class="eyebrow">Pricing teaser</span><h2>Free for candidates. Paid by companies.</h2>
+    <p>A basic passport must be free or honest candidates won't adopt it. Companies pay for structured checks.</p></div>
+    <div class="grid c2">
+      <div class="card price-card"><h3>Candidate</h3><div class="amount">₹0</div>
+        <ul><li>Unlimited passports &amp; entries</li><li>Evidence labels &amp; score</li><li>Shareable check code</li></ul>
+        <a class="btn green" href="signup.html">Start free</a></div>
+      <div class="card price-card featured"><h3>Company check</h3><div class="amount">Planned</div>
+        <ul><li>Structured verification reports</li><li>Bulk checks &amp; interview questions</li><li>ATS-friendly exports (roadmap)</li></ul>
+        <a class="btn secondary" href="pricing.html">See pricing →</a></div>
     </div>
+    <p style="text-align:center;color:var(--dim);font-weight:600;margin-top:18px">Pricing is a hypothesis being tested — nothing is being charged today.</p>
+  </section>
 
-    <div class="card">
-      <h3>Add work entry</h3>
-      <p class="mb" style="color:var(--muted);font-size:.92rem">Pick the passport, describe the work, choose the honest label. <b>Verified requires a proof link.</b></p>
-      <div class="err" id="entryErr" role="alert"></div>
-      <div class="ok" id="entryOk"></div>
-      <form id="entryForm" novalidate>
-        <label class="field">Passport<select id="ePassport"></select></label>
-        <label class="field">Work title<input type="text" id="eTitle" placeholder="e.g. Shipped billing dashboard for 40 clinics" maxlength="120" required></label>
-        <div class="form-row">
-          <label class="field">Skill<input type="text" id="eSkill" placeholder="e.g. React" maxlength="50" required></label>
-          <label class="field">Type<select id="eType"><option>Project</option><option>Credential / Certificate</option><option>Employment</option><option>Open source</option><option>Design / Writing</option><option>Other</option></select></label>
-        </div>
-        <div class="form-row">
-          <label class="field">Proof label<select id="eLabel"><option value="verified">Verified — proof link attached</option><option value="self-claimed" selected>Self-claimed — no independent proof</option><option value="unverifiable">Unverifiable — cannot be checked</option></select></label>
-          <label class="field">Date<input type="date" id="eDate"></label>
-        </div>
-        <label class="field">Proof link <span class="hint">Required for “Verified”: live URL, repo, or issuer verification page</span><input type="url" id="eProof" placeholder="https://…"></label>
-        <label class="field">How was this checked? <span class="hint">Required for “Verified” — e.g. “Issuer verification page, credential ID …”</span><input type="text" id="eHow" maxlength="200" placeholder="e.g. Public repo + live deployment, re-checkable anytime"></label>
-        <label class="field">Description<textarea id="eDesc" maxlength="500" placeholder="What did you actually do? Outcome, scale, your exact role."></textarea></label>
-        <div class="row">
-          <button class="btn" type="submit" id="entrySubmit">Add entry</button>
-          <button class="btn secondary hidden" type="button" id="entryCancelEdit">Cancel edit</button>
-        </div>
-      </form>
-    </div>
+  <section id="faq" class="faq">
+    <div class="section-head"><span class="eyebrow">FAQ</span><h2>Straight answers.</h2></div>
+    <details><summary>Is SkillPassport live with real users?</summary><p>Not yet. This is an idea-stage demo: no users, no revenue, no testimonials claimed. The demo runs entirely in your browser so you can try the real flow.</p></details>
+    <details><summary>What does “verified” actually mean here?</summary><p>An entry is labelled verified only when a proof link is attached that anyone can open and re-check — a live deployment, a repo, an issuer verification page. No proof link, no verified label. In this demo you attach the proof yourself; automated issuer checks are on the roadmap.</p></details>
+    <details><summary>Can I pay to get verified?</summary><p>Never. Verification status is not for sale, at any price, on any plan. That rule is the whole product.</p></details>
+    <details><summary>Where does my demo data go?</summary><p>Nowhere. Accounts, passports and checks are stored only in your browser's localStorage. Clearing browser data deletes them. Don't reuse a real password in the demo.</p></details>
+    <details><summary>How does a company check a passport?</summary><p>The candidate shares their passport code. After logging in (or as demo guest), the company enters the code in Company Check and sees the evidence mix, every entry's label, ratings, and suggested interview questions.</p></details>
+  </section>
+
+  <div class="cta-band">
+    <h2>Show proof. Skip the pile.</h2>
+    <p>Create your passport in two minutes, label your work honestly, and share one code with every application.</p>
+    <a class="btn" href="signup.html">Create my passport →</a>
   </div>
-
-  <h3 class="mt" style="font-size:1.3rem;margin-top:38px">Your passports</h3>
-  <div class="toolbar mt">
-    <input type="search" id="mySearch" placeholder="Search your passports by name, role or code…" aria-label="Search passports">
-    <button class="btn secondary small" id="btnLoadDemo2">Load DEMO passport</button>
-  </div>
-  <div id="myPassports"></div>
-</div>
-
-<!-- ============ PUBLIC PASSPORT ============ -->
-<div class="view" id="view-public">
-  <div id="publicContent" style="padding-top:34px"></div>
-</div>
-
-<!-- ============ COMPANY CHECK ============ -->
-<div class="view" id="view-check">
-  <h2 class="page">Company Check</h2>
-  <p class="page-sub">Enter a candidate's passport code to see the evidence summary before the interview. Demo data lives in this browser — try <b>SP-DEMO01</b> after loading the demo passport.</p>
-  <div class="card" style="max-width:640px">
-    <div class="err" id="checkErr" role="alert"></div>
-    <form id="checkForm" novalidate>
-      <label class="field">Passport code<input type="text" id="checkCode" placeholder="SP-XXXXXX" maxlength="12" style="text-transform:uppercase;font-family:ui-monospace,Menlo,monospace;letter-spacing:.08em"></label>
-      <div class="row">
-        <button class="btn" type="submit">Check passport</button>
-        <button class="btn secondary" type="button" id="btnDemoCheck2">Use DEMO code</button>
-      </div>
-    </form>
-  </div>
-  <div id="checkResult" class="mt"></div>
-  <h3 style="font-size:1.2rem;margin-top:36px">Recent checks (this browser)</h3>
-  <div id="recentChecks" class="mt"></div>
-</div>
-
-<!-- ============ DASHBOARD ============ -->
-<div class="view" id="view-dashboard">
-  <h2 class="page">Dashboard</h2>
-  <p class="page-sub" id="dashSub">Your SkillPassport activity in this browser.</p>
-  <div class="grid c4" id="dashStats"></div>
-  <div class="grid c2 mt">
-    <div class="card"><h3>Evidence mix (all your passports)</h3><div id="dashMix" class="mt"></div></div>
-    <div class="card"><h3>Rating summary</h3><div id="dashRatings" class="mt"></div></div>
-  </div>
-  <div class="card mt"><h3>Passports at a glance</h3><div id="dashList" class="mt"></div></div>
-</div>
-
-<!-- ============ AUTH ============ -->
-<div class="view" id="view-auth">
-  <h2 class="page">Account</h2>
-  <p class="page-sub">Demo account browser me save hota hai — your account and passports are stored only in this browser's localStorage. This is not a secure production login; do not reuse a real password.</p>
-  <div id="authLoggedIn"></div>
-  <div class="grid c2" id="authForms">
-    <div class="card">
-      <h3>Sign up</h3>
-      <div class="err" id="signupErr" role="alert"></div>
-      <form id="signupForm" novalidate>
-        <label class="field">Name<input type="text" id="sName" maxlength="80" placeholder="Your name"></label>
-        <label class="field">Email<input type="email" id="sEmail" placeholder="you@example.com"></label>
-        <label class="field">Password <span class="hint">Demo only — minimum 6 characters, never a real password</span><input type="password" id="sPass" autocomplete="new-password"></label>
-        <button class="btn" type="submit" style="width:100%">Create demo account</button>
-      </form>
-    </div>
-    <div class="card">
-      <h3>Login</h3>
-      <div class="err" id="loginErr" role="alert"></div>
-      <form id="loginForm" novalidate>
-        <label class="field">Email<input type="email" id="lEmail" placeholder="you@example.com"></label>
-        <label class="field">Password<input type="password" id="lPass" autocomplete="current-password"></label>
-        <button class="btn secondary" type="submit" style="width:100%">Login</button>
-      </form>
-      <p class="mt" style="color:var(--dim);font-size:.88rem">Forgot password? In this demo there is no email reset — create a new demo account, or clear site data in Settings. Passports you created as a guest stay available.</p>
-    </div>
-  </div>
-</div>
-
-<!-- ============ SETTINGS ============ -->
-<div class="view" id="view-settings">
-  <h2 class="page">Settings</h2>
-  <p class="page-sub">Profile defaults, data export/import, and danger zone. Everything is local to this browser.</p>
-  <div class="grid c2">
-    <div class="card">
-      <h3>Profile defaults</h3>
-      <div class="ok" id="settingsOk"></div>
-      <form id="settingsForm" novalidate>
-        <label class="field">Display name<input type="text" id="setName" maxlength="80" placeholder="Used to pre-fill new passports"></label>
-        <label class="field">Default role<input type="text" id="setRole" maxlength="100" placeholder="e.g. Full-stack Developer"></label>
-        <label class="field">Company name <span class="hint">Used when you rate a passport in Company Check</span><input type="text" id="setCompany" maxlength="80" placeholder="e.g. Acme Hiring"></label>
-        <button class="btn" type="submit">Save settings</button>
-      </form>
-    </div>
-    <div class="card">
-      <h3>Your data</h3>
-      <p style="color:var(--muted);font-size:.93rem" class="mb">Export a JSON backup of passports, ratings and settings, or import one back. Passwords are never exported.</p>
-      <div class="row">
-        <button class="btn secondary" id="btnExport">⬇ Export JSON</button>
-        <label class="btn secondary" style="cursor:pointer">⬆ Import JSON<input type="file" id="importFile" accept="application/json" class="hidden"></label>
-      </div>
-      <div class="err mt" id="importErr" role="alert"></div>
-      <div class="ok mt" id="importOk"></div>
-      <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
-      <h3 style="color:var(--red)">Danger zone</h3>
-      <p style="color:var(--muted);font-size:.93rem" class="mb">Delete all SkillPassport data from this browser (accounts, passports, ratings, checks). This cannot be undone.</p>
-      <button class="btn danger" id="btnWipe">Delete all local data</button>
-    </div>
-  </div>
-</div>
-
 </main>
 
-<footer>
-  <div class="wrap">
-    <b style="color:var(--text)">SkillPassport</b> — verified proof of real work in one link.<br>
-    Idea-stage MVP demo. No users, no revenue, no testimonials claimed. Data stays in your browser; demo data is labelled DEMO. Verification status is never for sale.
+<footer><div class="wrap">
+  <div class="footer-grid">
+    <div><a class="logo" href="index.html"><span class="logo-mark">🛂</span>SkillPassport</a>
+      <p style="margin-top:12px;max-width:320px">Verified proof of real work in one link. Idea-stage demo — data stays in your browser; demo data is labelled DEMO.</p></div>
+    <div><b>Product</b><a href="#how">How it works</a><a href="pricing.html">Pricing</a><a href="#faq">FAQ</a></div>
+    <div><b>Account</b><a href="signup.html">Sign up</a><a href="login.html">Log in</a><a href="dashboard.html">Dashboard</a></div>
   </div>
-</footer>
-
+  <p style="margin-top:28px">© 2026 SkillPassport · Verification status is never for sale.</p>
+</div></footer>
 
 <div class="sticky-cta">
-  <button class="btn" data-nav="tool">Create passport</button>
-  <button class="btn secondary" data-nav="check">Company check</button>
+  <a class="btn green" href="signup.html">Create passport</a>
+  <a class="btn secondary" href="login.html">Demo guest</a>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script>
-"use strict";
-/* ---------- Storage ---------- */
-var KEYS={users:"sp_users",session:"sp_session",passports:"sp_passports",checks:"sp_checks",settings:"sp_settings",waitlist:"sp_waitlist"};
-function load(key,fallback){try{var v=localStorage.getItem(key);return v?JSON.parse(v):fallback;}catch(e){return fallback;}}
-function save(key,val){try{localStorage.setItem(key,JSON.stringify(val));return true;}catch(e){toast("Storage full or blocked — could not save.");return false;}}
-var state={
-  users:load(KEYS.users,[]),
-  session:load(KEYS.session,null),
-  passports:load(KEYS.passports,[]),
-  checks:load(KEYS.checks,[]),
-  settings:load(KEYS.settings,{name:"",role:"",company:""})
-};
-function persist(){save(KEYS.users,state.users);save(KEYS.session,state.session);save(KEYS.passports,state.passports);save(KEYS.checks,state.checks);save(KEYS.settings,state.settings);}
-
-/* ---------- Utils ---------- */
-function $(id){return document.getElementById(id);}
-function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
-function genCode(){
-  var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789",code,tries=0;
-  do{code="SP-";for(var i=0;i<6;i++)code+=chars[Math.floor(Math.random()*chars.length)];tries++;}
-  while(state.passports.some(function(p){return p.code===code;})&&tries<50);
-  return code;
-}
-function hashPw(pw){var h=0;for(var i=0;i<pw.length;i++){h=((h<<5)-h+pw.charCodeAt(i))|0;}return "demo$"+h;}
-function validUrl(u){try{var x=new URL(u);return x.protocol==="http:"||x.protocol==="https:";}catch(e){return false;}}
-function fmtDate(d){if(!d)return"";var t=new Date(d);return isNaN(t)?esc(d):t.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});}
-var toastTimer=null;
-function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},3200);}
-function showErr(id,msg){var e=$(id);if(!e)return;e.textContent=msg;e.classList.add("show");}
-function hideBox(id){var e=$(id);if(e){e.classList.remove("show");e.textContent="";}}
-function showOk(id,msg){var e=$(id);if(!e)return;e.textContent=msg;e.classList.add("show");}
-function currentUser(){if(!state.session)return null;return state.users.find(function(u){return u.id===state.session;})||null;}
-function myPassports(){var u=currentUser();return state.passports.filter(function(p){return p.ownerId===(u?u.id:"guest")||(!u&&p.ownerId==="guest");});}
-function findByCode(code){code=String(code||"").trim().toUpperCase();return state.passports.find(function(p){return p.code===code;})||null;}
-
-/* ---------- Evidence maths ---------- */
-function evidence(p){
-  var v=0,s=0,u=0;
-  (p.entries||[]).forEach(function(e){if(e.label==="verified")v++;else if(e.label==="self-claimed")s++;else u++;});
-  var total=v+s+u;
-  var score=total?Math.round((v*100+s*40)/total):0;
-  return{verified:v,self:s,unverifiable:u,total:total,score:score,
-    vPct:total?Math.round(v/total*100):0,sPct:total?Math.round(s/total*100):0,uPct:total?Math.round(u/total*100):0};
-}
-function ratingSummary(p){
-  var r=p.ratings||[];
-  if(!r.length)return{count:0,avg:0};
-  var sum=r.reduce(function(a,x){return a+x.stars;},0);
-  return{count:r.length,avg:Math.round(sum/r.length*10)/10};
-}
-function starsText(avg){var full=Math.round(avg),out="";for(var i=1;i<=5;i++)out+=i<=full?"★":"☆";return out;}
-function labelChip(label){
-  if(label==="verified")return '<span class="label verified">● Verified · proof linked</span>';
-  if(label==="self-claimed")return '<span class="label self-claimed">● Self-claimed</span>';
-  return '<span class="label unverifiable">● Unverifiable</span>';
-}
-function initials(name){return String(name||"?").trim().split(/\s+/).slice(0,2).map(function(w){return w[0];}).join("").toUpperCase()||"?";}
-
-/* ---------- Router ---------- */
-var VIEWS=["home","tool","check","dashboard","auth","settings","public"];
-function navigate(view,arg){
-  if(VIEWS.indexOf(view)<0)view="home";
-  VIEWS.forEach(function(v){$("view-"+v).classList.toggle("active",v===view);});
-  document.querySelectorAll(".nav-links button").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-nav")===view);});
-  if(view==="tool")renderTool();
-  if(view==="dashboard")renderDashboard();
-  if(view==="auth")renderAuth();
-  if(view==="settings")renderSettings();
-  if(view==="check")renderRecentChecks();
-  if(view==="public")renderPublic(arg);
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-function routeFromHash(){
-  var h=location.hash||"#/home";
-  var m=h.match(/^#\/p\/(.+)$/);
-  if(m){navigate("public",decodeURIComponent(m[1]));return;}
-  var v=h.replace("#/","").split("?")[0];
-  navigate(v||"home");
-}
-window.addEventListener("hashchange",routeFromHash);
-document.addEventListener("click",function(ev){
-  var t=ev.target.closest("[data-nav]");
-  if(t){ev.preventDefault();location.hash="#/"+t.getAttribute("data-nav");}
-});
-
-/* ---------- Demo data (labelled DEMO, fictional) ---------- */
-function loadDemo(silent){
-  var existing=findByCode("SP-DEMO01");
-  if(existing){if(!silent)toast("DEMO passport already loaded — code SP-DEMO01");return existing;}
-  var demo={
-    id:uid(),code:"SP-DEMO01",ownerId:"demo",isDemo:true,
-    name:"Demo Candidate (DEMO)",role:"Frontend Developer · React (DEMO)",location:"Demo City",
-    bio:"Fictional example passport so you can see labels, evidence mix and company check. Not a real person.",
-    createdAt:new Date().toISOString(),
-    entries:[
-      {id:uid(),title:"DEMO: Shipped e-commerce storefront (fictional example)",skill:"React",type:"Project",label:"verified",proof:"https://example.com",how:"DEMO entry — in real use this links the live deployment anyone can open and re-check.",desc:"Example of a verified entry: proof link attached, checker note written.",date:"2026-11-15"},
-      {id:uid(),title:"DEMO: JavaScript certificate (fictional example)",skill:"JavaScript",type:"Credential / Certificate",label:"verified",proof:"https://example.com",how:"DEMO entry — in real use this links the issuer verification page with credential ID.",desc:"Example credential entry with issuer proof link.",date:"2026-10-02"},
-      {id:uid(),title:"DEMO: Led a 3-person hackathon team (fictional example)",skill:"Leadership",type:"Project",label:"self-claimed",proof:"",how:"",desc:"Example self-claimed entry: stated by the owner, no independent proof attached yet.",date:"2026-09-20"},
-      {id:uid(),title:"DEMO: Internal dashboard at previous employer (fictional example)",skill:"Data Viz",type:"Employment",label:"unverifiable",proof:"",how:"",desc:"Example unverifiable entry: internal work with no public artifact — stays visibly unchecked.",date:"2026-08-10"}
-    ],
-    ratings:[{id:uid(),stars:4,by:"Demo Hiring Co (DEMO)",note:"DEMO rating — example only.",date:new Date().toISOString()}],
-    views:0
-  };
-  state.passports.push(demo);persist();
-  if(!silent)toast("DEMO passport loaded — try code SP-DEMO01 in Company Check");
-  return demo;
-}
-
-/* ---------- Tool: passports + entries ---------- */
-var editingPassportId=null,editingEntry=null; // {passportId, entryId}
-function renderTool(){
-  var u=currentUser();
-  $("toolAuthNote").innerHTML=u
-    ? "Logged in as <b>"+esc(u.name)+"</b> ("+esc(u.email)+"). Passports you create are tied to this demo account in this browser."
-    : "You are browsing as a <b>guest</b>. Passports still save in this browser — <a href='#/auth'>create a free demo account</a> to keep them under your name. Demo account browser me save hota hai.";
-  if(!$("pName").value&&state.settings.name)$("pName").value=state.settings.name;
-  if(!$("pRole").value&&state.settings.role)$("pRole").value=state.settings.role;
-  renderEntryPassportOptions();
-  renderMyPassports();
-}
-function renderEntryPassportOptions(){
-  var sel=$("ePassport"),mine=myPassports(),prev=sel.value;
-  if(!mine.length){sel.innerHTML='<option value="">— create a passport first —</option>';return;}
-  sel.innerHTML=mine.map(function(p){return '<option value="'+esc(p.id)+'">'+esc(p.name)+" · "+esc(p.code)+"</option>";}).join("");
-  if(prev&&mine.some(function(p){return p.id===prev;}))sel.value=prev;
-}
-function entryHtml(p,e,editable){
-  var proof=e.proof&&validUrl(e.proof)?' · <a href="'+esc(e.proof)+'" target="_blank" rel="noopener noreferrer">View proof ↗</a>':"";
-  var how=e.how?'<div class="how"><b>How checked:</b> '+esc(e.how)+"</div>":
-    (e.label==="self-claimed"?'<div class="how">No independent proof attached — treat as a claim to verify in interview.</div>':
-     e.label==="unverifiable"?'<div class="how">Could not be checked — no public artifact available.</div>':"");
-  var actions=editable?'<div class="entry-actions"><button class="btn secondary small" data-edit-entry="'+esc(p.id)+":"+esc(e.id)+'">Edit</button><button class="btn danger small" data-del-entry="'+esc(p.id)+":"+esc(e.id)+'">Delete</button></div>':"";
-  return '<div class="entry"><div class="entry-top"><h4>'+esc(e.title)+"</h4>"+labelChip(e.label)+"</div>"+
-    '<div class="meta">'+esc(e.skill)+" · "+esc(e.type)+(e.date?" · "+fmtDate(e.date):"")+proof+"</div>"+
-    (e.desc?"<p>"+esc(e.desc)+"</p>":"")+how+actions+"</div>";
-}
-function passportCardHtml(p,editable){
-  var ev=evidence(p),rs=ratingSummary(p);
-  var head='<div class="passport-head"><div class="avatar">'+esc(initials(p.name))+'</div><div style="flex:1;min-width:220px">'+
-    "<h3 style='font-size:1.35rem'>"+esc(p.name)+(p.isDemo?' <span class="label demo">DEMO</span>':"")+"</h3>"+
-    '<p style="color:var(--muted)">'+esc(p.role)+(p.location?" · "+esc(p.location):"")+"</p>"+
-    (p.bio?'<p style="color:var(--muted);font-size:.93rem;margin-top:4px">'+esc(p.bio)+"</p>":"")+
-    '<div class="row mt"><span class="code-chip">'+esc(p.code)+'</span>'+
-    '<button class="btn secondary small" data-copy-code="'+esc(p.code)+'">Copy code</button>'+
-    '<button class="btn secondary small" data-copy-link="'+esc(p.code)+'">Copy public link</button>'+
-    '<a class="btn small" href="#/p/'+esc(p.code)+'">Public view</a>'+
-    (editable?'<button class="btn secondary small" data-edit-passport="'+esc(p.id)+'">Edit</button><button class="btn danger small" data-del-passport="'+esc(p.id)+'">Delete</button>':"")+
-    "</div></div>"+
-    '<div style="min-width:190px"><div class="lbl" style="color:var(--muted);font-size:.84rem;font-weight:700">Evidence strength</div>'+
-    '<div style="font-size:1.9rem;font-weight:900">'+ev.score+'<span style="font-size:1rem;color:var(--dim)">/100</span></div>'+
-    '<div class="meter"><i class="mv" style="width:'+ev.vPct+'%"></i><i class="ms" style="width:'+ev.sPct+'%"></i><i class="mu" style="width:'+ev.uPct+'%"></i></div>'+
-    '<div class="legend"><span>● '+ev.verified+' verified</span><span>● '+ev.self+' self-claimed</span><span>● '+ev.unverifiable+' unverifiable</span></div>'+
-    '<div class="mt" style="font-size:.9rem">'+(rs.count?'<span class="star-show">'+starsText(rs.avg)+"</span> <b>"+rs.avg+"</b> · "+rs.count+" rating"+(rs.count>1?"s":""):'<span style="color:var(--dim)">No company ratings yet</span>')+"</div>"+
-    "</div></div>";
-  var entries=(p.entries||[]).length
-    ? p.entries.map(function(e){return entryHtml(p,e,editable);}).join("")
-    : '<div class="empty"><div class="big">🗂️</div><h3>No work entries yet</h3><p>Add your first shipped project or credential with the form above. Honest labels only — verified needs a proof link.</p></div>';
-  return '<div class="card mb">'+head+'<div class="mt">'+entries+"</div></div>";
-}
-function renderMyPassports(){
-  var q=($("mySearch").value||"").trim().toLowerCase();
-  var mine=myPassports().filter(function(p){
-    return !q||(p.name+" "+p.role+" "+p.code).toLowerCase().indexOf(q)>-1;
-  });
-  var box=$("myPassports");
-  if(!myPassports().length){
-    box.innerHTML='<div class="empty"><div class="big">🛂</div><h3>No passport yet</h3><p>Create your first passport with the form above — name, role, done. Or load the labelled DEMO passport to explore first.</p><div class="row" style="justify-content:center;margin-top:16px"><button class="btn secondary" id="emptyLoadDemo">Load DEMO passport</button></div></div>';
-    var b=$("emptyLoadDemo");if(b)b.addEventListener("click",function(){loadDemo();renderTool();});
-    return;
-  }
-  if(!mine.length){box.innerHTML='<div class="empty"><div class="big">🔍</div><h3>No matches</h3><p>No passport matches “'+esc(q)+'”. Try a different name, role or code.</p></div>';return;}
-  box.innerHTML=mine.map(function(p){return passportCardHtml(p,true);}).join("");
-}
-$("mySearch").addEventListener("input",renderMyPassports);
-
-$("passportForm").addEventListener("submit",function(ev){
-  ev.preventDefault();hideBox("passportErr");hideBox("passportOk");
-  var name=$("pName").value.trim(),role=$("pRole").value.trim();
-  if(name.length<2){showErr("passportErr","Please enter your full name (at least 2 characters).");return;}
-  if(role.length<2){showErr("passportErr","Please enter your role / headline.");return;}
-  var u=currentUser();
-  if(editingPassportId){
-    var p=state.passports.find(function(x){return x.id===editingPassportId;});
-    if(!p){showErr("passportErr","That passport no longer exists.");editingPassportId=null;return;}
-    p.name=name;p.role=role;p.location=$("pLocation").value.trim();p.bio=$("pBio").value.trim();
-    persist();toast("Passport updated · "+p.code);resetPassportForm();renderTool();return;
-  }
-  var np={id:uid(),code:genCode(),ownerId:u?u.id:"guest",isDemo:false,name:name,role:role,
-    location:$("pLocation").value.trim(),bio:$("pBio").value.trim(),
-    createdAt:new Date().toISOString(),entries:[],ratings:[],views:0};
-  state.passports.push(np);persist();
-  showOk("passportOk","Passport created! Your code is "+np.code+" — now add work entries on the right.");
-  toast("Passport created · "+np.code);
-  resetPassportForm();renderTool();
-  $("ePassport").value=np.id;
-});
-function resetPassportForm(){
-  editingPassportId=null;$("passportForm").reset();
-  $("passportFormTitle").textContent="Create passport";$("passportSubmit").textContent="Create passport";
-  $("passportCancelEdit").classList.add("hidden");
-}
-$("passportCancelEdit").addEventListener("click",resetPassportForm);
-
-$("entryForm").addEventListener("submit",function(ev){
-  ev.preventDefault();hideBox("entryErr");hideBox("entryOk");
-  var pid=$("ePassport").value;
-  var p=state.passports.find(function(x){return x.id===pid;});
-  if(!p){showErr("entryErr","Create a passport first, then add entries to it.");return;}
-  var title=$("eTitle").value.trim(),skill=$("eSkill").value.trim(),label=$("eLabel").value;
-  var proof=$("eProof").value.trim(),how=$("eHow").value.trim();
-  if(title.length<4){showErr("entryErr","Give the work a clear title (at least 4 characters).");return;}
-  if(!skill){showErr("entryErr","Add the main skill this entry proves.");return;}
-  if(proof&&!validUrl(proof)){showErr("entryErr","Proof link must be a valid http(s) URL.");return;}
-  if(label==="verified"&&!proof){showErr("entryErr","“Verified” needs a proof link anyone can re-check. Add the link, or honestly choose Self-claimed / Unverifiable.");return;}
-  if(label==="verified"&&how.length<8){showErr("entryErr","For “Verified”, write how this was checked (e.g. issuer page + credential ID).");return;}
-  var data={title:title,skill:skill,type:$("eType").value,label:label,proof:proof,how:how,
-    desc:$("eDesc").value.trim(),date:$("eDate").value||""};
-  if(editingEntry){
-    var ep=state.passports.find(function(x){return x.id===editingEntry.passportId;});
-    var ee=ep&&(ep.entries||[]).find(function(x){return x.id===editingEntry.entryId;});
-    if(!ee){showErr("entryErr","That entry no longer exists.");editingEntry=null;return;}
-    Object.assign(ee,data);persist();toast("Entry updated");resetEntryForm();renderTool();return;
-  }
-  data.id=uid();p.entries=p.entries||[];p.entries.unshift(data);persist();
-  showOk("entryOk","Entry added to "+p.code+" with label: "+label+".");
-  toast("Work entry added");
-  resetEntryForm();renderTool();$("ePassport").value=p.id;
-});
-function resetEntryForm(){
-  editingEntry=null;$("entryForm").reset();
-  $("entrySubmit").textContent="Add entry";$("entryCancelEdit").classList.add("hidden");
-}
-$("entryCancelEdit").addEventListener("click",resetEntryForm);
-
-/* Card actions (delegated) */
-document.addEventListener("click",function(ev){
-  var t;
-  t=ev.target.closest("[data-copy-code]");
-  if(t){copyText(t.getAttribute("data-copy-code"),"Passport code copied: "+t.getAttribute("data-copy-code"));return;}
-  t=ev.target.closest("[data-copy-link]");
-  if(t){copyText(location.origin+location.pathname+"#/p/"+t.getAttribute("data-copy-link"),"Public passport link copied");return;}
-  t=ev.target.closest("[data-edit-passport]");
-  if(t){
-    var p=state.passports.find(function(x){return x.id===t.getAttribute("data-edit-passport");});
-    if(!p)return;
-    editingPassportId=p.id;$("pName").value=p.name;$("pRole").value=p.role;$("pLocation").value=p.location||"";$("pBio").value=p.bio||"";
-    $("passportFormTitle").textContent="Edit passport · "+p.code;$("passportSubmit").textContent="Save changes";
-    $("passportCancelEdit").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});return;
-  }
-  t=ev.target.closest("[data-del-passport]");
-  if(t){
-    var dp=state.passports.find(function(x){return x.id===t.getAttribute("data-del-passport");});
-    if(dp&&confirm("Delete passport "+dp.code+" ("+dp.name+") and all its entries? This cannot be undone.")){
-      state.passports=state.passports.filter(function(x){return x.id!==dp.id;});persist();toast("Passport deleted");renderTool();
-    }return;
-  }
-  t=ev.target.closest("[data-edit-entry]");
-  if(t){
-    var parts=t.getAttribute("data-edit-entry").split(":");
-    var ep=state.passports.find(function(x){return x.id===parts[0];});
-    var ee=ep&&(ep.entries||[]).find(function(x){return x.id===parts[1];});
-    if(!ee)return;
-    editingEntry={passportId:parts[0],entryId:parts[1]};
-    $("ePassport").value=parts[0];$("eTitle").value=ee.title;$("eSkill").value=ee.skill;$("eType").value=ee.type;
-    $("eLabel").value=ee.label;$("eProof").value=ee.proof||"";$("eHow").value=ee.how||"";$("eDesc").value=ee.desc||"";$("eDate").value=ee.date||"";
-    $("entrySubmit").textContent="Save entry changes";$("entryCancelEdit").classList.remove("hidden");
-    window.scrollTo({top:0,behavior:"smooth"});return;
-  }
-  t=ev.target.closest("[data-del-entry]");
-  if(t){
-    var dp2=t.getAttribute("data-del-entry").split(":");
-    var pp=state.passports.find(function(x){return x.id===dp2[0];});
-    if(pp&&confirm("Delete this work entry?")){
-      pp.entries=(pp.entries||[]).filter(function(x){return x.id!==dp2[1];});persist();toast("Entry deleted");renderTool();
-    }return;
-  }
-});
-function copyText(text,msg){
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(function(){toast(msg);},function(){toast(text);});
-  }else{toast(text);}
-}
-
-/* ---------- Public view ---------- */
-function renderPublic(code){
-  var box=$("publicContent");
-  var p=findByCode(code||"");
-  if(!p){
-    box.innerHTML='<div class="empty"><div class="big">🛂</div><h3>Passport not found</h3><p>No passport with code “'+esc(code||"")+'” exists in this browser. Check the code, or load the DEMO passport and open SP-DEMO01.</p><div class="row" style="justify-content:center;margin-top:16px"><button class="btn secondary" id="pubLoadDemo">Load DEMO passport</button><button class="btn" data-nav="check">Go to Company Check</button></div></div>';
-    var b=$("pubLoadDemo");if(b)b.addEventListener("click",function(){loadDemo();renderPublic("SP-DEMO01");});
-    return;
-  }
-  p.views=(p.views||0)+1;persist();
-  var rs=ratingSummary(p);
-  var ratingsHtml=(p.ratings||[]).length
-    ? p.ratings.slice().reverse().map(function(r){
-        return '<div class="entry"><div class="entry-top"><h4>'+esc(r.by||"Company")+'</h4><span class="star-show">'+starsText(r.stars)+"</span></div>"+
-          '<div class="meta">'+fmtDate(r.date)+"</div>"+(r.note?"<p>"+esc(r.note)+"</p>":"")+"</div>";
-      }).join("")
-    : '<div class="empty"><div class="big">⭐</div><h3>No ratings yet</h3><p>Companies that check this passport can leave a rating in Company Check.</p></div>';
-  box.innerHTML='<div class="row mb"><span class="kicker">Public passport</span><span class="spacer"></span><span style="color:var(--dim);font-size:.88rem">'+p.views+" view"+(p.views===1?"":"s")+" (this browser)</span></div>"+
-    passportCardHtml(p,false)+
-    '<div class="notice">Labels are declared by the passport owner. <b>Verified</b> means a proof link is attached for anyone to re-check — this demo does not independently verify entries, and verification is never for sale.</div>'+
-    '<h3 style="font-size:1.25rem;margin:26px 0 14px">Company ratings '+(rs.count?"· "+rs.avg+" / 5 from "+rs.count:"")+"</h3>"+ratingsHtml+
-    '<div class="row mt"><button class="btn" data-nav="check">Check this passport as a company</button><button class="btn secondary" data-nav="tool">Create your own passport</button></div>';
-}
-
-/* ---------- Company check ---------- */
-var checkStars=0;
-function interviewQuestions(p){
-  var qs=[];
-  (p.entries||[]).forEach(function(e){
-    if(e.label==="self-claimed")qs.push("“"+e.title+"” is self-claimed — ask for a walkthrough, artifact, or reference for "+e.skill+".");
-    if(e.label==="unverifiable")qs.push("“"+e.title+"” is unverifiable — ask what can be shown (redacted artifact, manager reference) for "+e.skill+".");
-  });
-  if(!qs.length&&(p.entries||[]).length)qs.push("All entries carry proof links — spot-check one live in the interview and ask how it was built.");
-  if(!(p.entries||[]).length)qs.push("Passport has no entries yet — ask the candidate to add proof before the next round.");
-  return qs.slice(0,6);
-}
-function runCheck(code){
-  hideBox("checkErr");
-  code=String(code||"").trim().toUpperCase();
-  if(!code){showErr("checkErr","Enter a passport code, e.g. SP-DEMO01.");return;}
-  var p=findByCode(code);
-  if(!p){
-    showErr("checkErr","No passport found for code "+code+" in this browser. Check the code — or load the DEMO passport first (Home → Load DEMO passport).");
-    $("checkResult").innerHTML="";return;
-  }
-  state.checks.unshift({code:p.code,name:p.name,date:new Date().toISOString()});
-  state.checks=state.checks.slice(0,20);persist();
-  renderCheckResult(p);renderRecentChecks();
-}
-function renderCheckResult(p){
-  var ev=evidence(p),rs=ratingSummary(p);
-  var verdict=ev.total===0?"No evidence yet — ask the candidate to add entries.":
-    ev.score>=70?"Strong evidence — most claims carry re-checkable proof.":
-    ev.score>=40?"Mixed evidence — verify the self-claimed items in interview.":
-    "Weak evidence — most claims are unchecked. Probe carefully.";
-  var skills={};
-  (p.entries||[]).forEach(function(e){skills[e.skill]=(skills[e.skill]||0)+1;});
-  var skillChips=Object.keys(skills).map(function(s){return '<span class="trust-chip"><b>'+esc(s)+"</b> × "+skills[s]+"</span>";}).join(" ")||'<span style="color:var(--dim)">No skills listed yet</span>';
-  $("checkResult").innerHTML=
-    '<div class="card mb"><div class="row"><h3 style="font-size:1.25rem">Check result · '+esc(p.code)+"</h3>"+
-    (p.isDemo?'<span class="label demo">DEMO</span>':"")+'<span class="spacer"></span><a class="btn secondary small" href="#/p/'+esc(p.code)+'">Open public passport</a></div>'+
-    '<p class="mt" style="color:var(--muted)"><b style="color:var(--text)">'+esc(p.name)+"</b> · "+esc(p.role)+(p.location?" · "+esc(p.location):"")+"</p>"+
-    '<div class="grid c4 mt">'+
-      '<div class="stat"><div class="num">'+ev.score+'/100</div><div class="lbl">Evidence strength</div></div>'+
-      '<div class="stat"><div class="num">'+ev.verified+"/"+ev.total+'</div><div class="lbl">Entries with proof</div></div>'+
-      '<div class="stat"><div class="num">'+(rs.count?rs.avg+" ★":"—")+'</div><div class="lbl">Avg rating ('+rs.count+')</div></div>'+
-      '<div class="stat"><div class="num">'+ev.self+ev.unverifiable+'</div><div class="lbl">Items to probe</div></div>'+
-    "</div>"+
-    '<div class="meter mt"><i class="mv" style="width:'+ev.vPct+'%"></i><i class="ms" style="width:'+ev.sPct+'%"></i><i class="mu" style="width:'+ev.uPct+'%"></i></div>'+
-    '<div class="legend"><span>● '+ev.verified+' verified ('+ev.vPct+'%)</span><span>● '+ev.self+' self-claimed ('+ev.sPct+'%)</span><span>● '+ev.unverifiable+' unverifiable ('+ev.uPct+'%)</span></div>'+
-    '<p class="mt"><b>Verdict:</b> '+esc(verdict)+"</p>"+
-    '<p class="mt" style="color:var(--muted)"><b style="color:var(--text)">Skills claimed:</b></p><div class="row mt" style="margin-top:8px">'+skillChips+"</div>"+
-    '<h4 class="mt" style="margin-top:22px">Questions worth asking</h4><ul class="tick">'+
-      interviewQuestions(p).map(function(q){return "<li>"+esc(q)+"</li>";}).join("")+"</ul>"+
-    "</div>"+
-    '<div class="card mb"><h3>Rate this passport</h3><p style="color:var(--muted);font-size:.92rem" class="mb">Your rating joins the public rating summary. Be fair — rate the evidence, not the person.</p>'+
-    '<div class="err" id="rateErr" role="alert"></div><div class="ok" id="rateOk"></div>'+
-    '<div class="stars" id="rateStars" role="radiogroup" aria-label="Star rating">'+
-      [1,2,3,4,5].map(function(n){return '<button type="button" data-star="'+n+'" aria-label="'+n+' stars">★</button>';}).join("")+"</div>"+
-    '<label class="field mt">Your company / name<input type="text" id="rateBy" maxlength="80" value="'+esc(state.settings.company||"")+'" placeholder="e.g. Acme Hiring"></label>'+
-    '<label class="field">Note <span class="hint">Optional — what convinced you, what is missing</span><textarea id="rateNote" maxlength="300"></textarea></label>'+
-    '<button class="btn" id="btnRate">Submit rating</button></div>'+
-    "<h3 style='font-size:1.2rem;margin:8px 0 14px'>Entries</h3>"+
-    ((p.entries||[]).length?p.entries.map(function(e){return entryHtml(p,e,false);}).join(""):
-      '<div class="empty"><div class="big">🗂️</div><h3>No entries</h3><p>This passport has no work entries yet.</p></div>');
-  checkStars=0;
-  document.querySelectorAll("#rateStars button").forEach(function(b){
-    b.addEventListener("click",function(){
-      checkStars=parseInt(b.getAttribute("data-star"),10);
-      document.querySelectorAll("#rateStars button").forEach(function(x){
-        x.classList.toggle("on",parseInt(x.getAttribute("data-star"),10)<=checkStars);
-      });
-    });
-  });
-  $("btnRate").addEventListener("click",function(){
-    hideBox("rateErr");hideBox("rateOk");
-    if(!checkStars){showErr("rateErr","Pick a star rating first (1–5).");return;}
-    var by=$("rateBy").value.trim();
-    if(by.length<2){showErr("rateErr","Add your company or name so the rating has a source.");return;}
-    p.ratings=p.ratings||[];
-    p.ratings.push({id:uid(),stars:checkStars,by:by,note:$("rateNote").value.trim(),date:new Date().toISOString()});
-    persist();showOk("rateOk","Rating saved — thank you. The summary above now includes it.");
-    toast("Rating submitted for "+p.code);
-    setTimeout(function(){renderCheckResult(p);},900);
-  });
-}
-$("checkForm").addEventListener("submit",function(ev){ev.preventDefault();runCheck($("checkCode").value);});
-function demoCheck(){loadDemo(true);$("checkCode").value="SP-DEMO01";location.hash="#/check";runCheck("SP-DEMO01");}
-$("btnDemoCheck").addEventListener("click",demoCheck);
-$("btnDemoCheck2").addEventListener("click",demoCheck);
-function renderRecentChecks(){
-  var box=$("recentChecks");if(!box)return;
-  if(!state.checks.length){
-    box.innerHTML='<div class="empty"><div class="big">🏢</div><h3>No checks yet</h3><p>Passports you check will appear here. Try the DEMO code SP-DEMO01.</p></div>';return;
-  }
-  box.innerHTML=state.checks.map(function(c){
-    return '<div class="entry"><div class="entry-top"><h4>'+esc(c.name)+'</h4><span class="code-chip">'+esc(c.code)+'</span></div>'+
-      '<div class="meta">Checked '+fmtDate(c.date)+'</div>'+
-      '<div class="entry-actions"><button class="btn secondary small" data-recheck="'+esc(c.code)+'">Check again</button><a class="btn secondary small" href="#/p/'+esc(c.code)+'">Public view</a></div></div>';
-  }).join("");
-  box.querySelectorAll("[data-recheck]").forEach(function(b){
-    b.addEventListener("click",function(){$("checkCode").value=b.getAttribute("data-recheck");runCheck(b.getAttribute("data-recheck"));window.scrollTo({top:0,behavior:"smooth"});});
-  });
-}
-
-/* ---------- Dashboard ---------- */
-function renderDashboard(){
-  var u=currentUser(),mine=myPassports();
-  $("dashSub").textContent=u?("Welcome, "+u.name+". Your SkillPassport activity in this browser."):"Guest mode — create a demo account to tie passports to your name. Stats below cover guest passports in this browser.";
-  var entries=0,verified=0,views=0,ratings=0,ratingSum=0;
-  mine.forEach(function(p){
-    var ev=evidence(p);entries+=ev.total;verified+=ev.verified;views+=p.views||0;
-    (p.ratings||[]).forEach(function(r){ratings++;ratingSum+=r.stars;});
-  });
-  $("dashStats").innerHTML=
-    '<div class="stat"><div class="num">'+mine.length+'</div><div class="lbl">My passports</div></div>'+
-    '<div class="stat"><div class="num">'+entries+'</div><div class="lbl">Work entries</div></div>'+
-    '<div class="stat"><div class="num">'+verified+'</div><div class="lbl">With proof link</div></div>'+
-    '<div class="stat"><div class="num">'+state.checks.length+'</div><div class="lbl">Company checks run</div></div>';
-  if(!mine.length){
-    $("dashMix").innerHTML='<div class="empty"><div class="big">📊</div><h3>Nothing to measure yet</h3><p>Create a passport and add entries — your evidence mix will show here.</p></div>';
-    $("dashRatings").innerHTML='<div class="empty"><div class="big">⭐</div><h3>No ratings yet</h3><p>Company ratings on your passports will summarise here.</p></div>';
-    $("dashList").innerHTML='<div class="empty"><div class="big">🛂</div><h3>No passports</h3><p><a href="#/tool">Create your first passport →</a></p></div>';
-    return;
-  }
-  var v=0,s=0,un=0;
-  mine.forEach(function(p){var e=evidence(p);v+=e.verified;s+=e.self;un+=e.unverifiable;});
-  var total=v+s+un||1;
-  $("dashMix").innerHTML='<div class="meter"><i class="mv" style="width:'+Math.round(v/total*100)+'%"></i><i class="ms" style="width:'+Math.round(s/total*100)+'%"></i><i class="mu" style="width:'+Math.round(un/total*100)+'%"></i></div>'+
-    '<div class="legend"><span>● '+v+' verified</span><span>● '+s+' self-claimed</span><span>● '+un+' unverifiable</span></div>'+
-    '<p class="mt" style="color:var(--muted);font-size:.92rem">'+(v<entries?"Tip: attach proof links to self-claimed entries to raise evidence strength — honestly, only where proof really exists.":"Every entry carries proof. Strong passport.")+"</p>";
-  $("dashRatings").innerHTML=ratings
-    ? '<div style="font-size:2rem;font-weight:900">'+(Math.round(ratingSum/ratings*10)/10)+' <span class="star-show" style="font-size:1.3rem">'+starsText(ratingSum/ratings)+"</span></div>"+
-      '<p style="color:var(--muted)">'+ratings+" company rating"+(ratings>1?"s":"")+" · "+views+" public view"+(views===1?"":"s")+" (this browser)</p>"
-    : '<div class="empty"><div class="big">⭐</div><h3>No ratings yet</h3><p>Share your passport code — companies can rate the evidence in Company Check. '+views+" public view"+(views===1?"":"s")+" so far.</p></div>";
-  $("dashList").innerHTML=mine.map(function(p){
-    var ev=evidence(p),rs=ratingSummary(p);
-    return '<div class="entry"><div class="entry-top"><h4>'+esc(p.name)+" · "+esc(p.role)+'</h4><span class="code-chip">'+esc(p.code)+"</span></div>"+
-      '<div class="meta">Evidence '+ev.score+"/100 · "+ev.total+" entries · "+(rs.count?rs.avg+" ★ ("+rs.count+")":"no ratings")+" · "+(p.views||0)+" views</div>"+
-      '<div class="entry-actions"><a class="btn secondary small" href="#/p/'+esc(p.code)+'">Public view</a><button class="btn secondary small" data-copy-code="'+esc(p.code)+'">Copy code</button></div></div>';
-  }).join("");
-}
-
-/* ---------- Auth ---------- */
-function renderAuth(){
-  var u=currentUser();
-  $("navAuth").textContent=u?("👤 "+u.name.split(" ")[0]):"Login / Sign up";
-  $("authForms").classList.toggle("hidden",!!u);
-  $("authLoggedIn").innerHTML=u
-    ? '<div class="card mb"><h3>Logged in as '+esc(u.name)+"</h3><p style='color:var(--muted)'>"+esc(u.email)+" · demo account stored in this browser only.</p>"+
-      '<div class="row mt"><button class="btn" data-nav="tool">My Passport</button><button class="btn secondary" data-nav="dashboard">Dashboard</button><button class="btn danger" id="btnLogout">Logout</button></div></div>'
-    : "";
-  var lo=$("btnLogout");
-  if(lo)lo.addEventListener("click",function(){state.session=null;persist();toast("Logged out");renderAuth();});
-}
-$("signupForm").addEventListener("submit",function(ev){
-  ev.preventDefault();hideBox("signupErr");
-  var name=$("sName").value.trim(),email=$("sEmail").value.trim().toLowerCase(),pw=$("sPass").value;
-  if(name.length<2){showErr("signupErr","Enter your name.");return;}
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showErr("signupErr","Enter a valid email address.");return;}
-  if(pw.length<6){showErr("signupErr","Password must be at least 6 characters (demo only — do not reuse a real password).");return;}
-  if(state.users.some(function(x){return x.email===email;})){showErr("signupErr","An account with this email already exists in this browser. Login instead.");return;}
-  var user={id:uid(),name:name,email:email,pw:hashPw(pw),createdAt:new Date().toISOString()};
-  state.users.push(user);state.session=user.id;
-  // Adopt guest passports so work is not lost
-  state.passports.forEach(function(p){if(p.ownerId==="guest")p.ownerId=user.id;});
-  if(!state.settings.name)state.settings.name=name;
-  persist();toast("Welcome, "+name+" — demo account created");
-  $("signupForm").reset();renderAuth();location.hash="#/tool";
-});
-$("loginForm").addEventListener("submit",function(ev){
-  ev.preventDefault();hideBox("loginErr");
-  var email=$("lEmail").value.trim().toLowerCase(),pw=$("lPass").value;
-  var user=state.users.find(function(x){return x.email===email;});
-  if(!user){showErr("loginErr","No demo account with this email in this browser. Sign up first.");return;}
-  if(user.pw!==hashPw(pw)){showErr("loginErr","Wrong password. Try again.");return;}
-  state.session=user.id;persist();toast("Welcome back, "+user.name);
-  $("loginForm").reset();renderAuth();location.hash="#/dashboard";
-});
-
-/* ---------- Settings ---------- */
-function renderSettings(){
-  $("setName").value=state.settings.name||"";
-  $("setRole").value=state.settings.role||"";
-  $("setCompany").value=state.settings.company||"";
-}
-$("settingsForm").addEventListener("submit",function(ev){
-  ev.preventDefault();hideBox("settingsOk");
-  state.settings={name:$("setName").value.trim(),role:$("setRole").value.trim(),company:$("setCompany").value.trim()};
-  persist();showOk("settingsOk","Settings saved in this browser.");toast("Settings saved");
-});
-$("btnExport").addEventListener("click",function(){
-  var data={app:"SkillPassport",version:1,exportedAt:new Date().toISOString(),
-    passports:state.passports,checks:state.checks,settings:state.settings};
-  var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
-  a.download="skillpassport-backup.json";a.click();
-  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
-  toast("Backup exported (passwords never included)");
-});
-$("importFile").addEventListener("change",function(ev){
-  hideBox("importErr");hideBox("importOk");
-  var file=ev.target.files[0];if(!file)return;
-  var reader=new FileReader();
-  reader.onload=function(){
-    try{
-      var data=JSON.parse(reader.result);
-      if(!data||!Array.isArray(data.passports))throw new Error("bad format");
-      var added=0;
-      data.passports.forEach(function(p){
-        if(p&&p.code&&p.name&&!findByCode(p.code)){p.entries=p.entries||[];p.ratings=p.ratings||[];state.passports.push(p);added++;}
-      });
-      if(data.settings)state.settings=data.settings;
-      persist();renderSettings();
-      showOk("importOk","Import done: "+added+" new passport(s) added. Existing codes were skipped, not overwritten.");
-      toast("Import complete");
-    }catch(e){showErr("importErr","Could not import that file — it is not a valid SkillPassport JSON backup.");}
-    ev.target.value="";
-  };
-  reader.onerror=function(){showErr("importErr","Could not read that file.");};
-  reader.readAsText(file);
-});
-$("btnWipe").addEventListener("click",function(){
-  if(!confirm("Delete ALL SkillPassport data from this browser? Accounts, passports, ratings and checks will be gone. This cannot be undone."))return;
-  Object.keys(KEYS).forEach(function(k){localStorage.removeItem(KEYS[k]);});
-  state={users:[],session:null,passports:[],checks:[],settings:{name:"",role:"",company:""}};
-  toast("All local data deleted");renderAuth();renderSettings();location.hash="#/home";
-});
-
-/* ---------- Misc buttons ---------- */
-$("btnLoadDemo").addEventListener("click",function(){loadDemo();location.hash="#/p/SP-DEMO01";});
-$("btnLoadDemo2").addEventListener("click",function(){loadDemo();renderTool();});
-$("btnWaitlist").addEventListener("click",function(){
-  var list=load(KEYS.waitlist,[]);
-  var u=currentUser();
-  var email=u?u.email:prompt("Company Pro is planned, not live. Enter your email to join the demo waitlist (stored only in this browser):");
-  if(email===null)return;
-  email=String(email).trim().toLowerCase();
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){toast("Please enter a valid email");return;}
-  if(list.indexOf(email)>-1){toast("Already on the demo waitlist");return;}
-  list.push(email);save(KEYS.waitlist,list);
-  toast("On the waitlist (demo — stored in this browser only)");
-});
-
-/* ---------- Init ---------- */
-renderAuth();
-routeFromHash();
-</script>
+<script src="app.js"></script>
 </body>
 </html>
