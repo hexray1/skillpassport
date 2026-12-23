@@ -125,3 +125,9 @@ function interviewQuestions(p){
   if(!qs.length)qs.push("All entries carry proof links — still open one live and ask the candidate to explain their exact contribution.");
   return qs.slice(0,5);
 }
+
+/* Mobile menu (public pages) */
+(function(){var b=document.getElementById("menuToggle"),n=document.getElementById("navLinks");
+if(b&&n){b.addEventListener("click",function(){var open=n.classList.toggle("open");
+b.setAttribute("aria-expanded",open?"true":"false");b.textContent=open?"\u2715":"\u2630";});
+n.addEventListener("click",function(e){if(e.target.closest("a")){n.classList.remove("open");b.textContent="\u2630";}});}})();
