@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings — SkillPassport</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<div class="dash">
+  <aside class="sidebar">
+    <a class="logo" href="index.html"><span class="logo-mark">🛂</span>SkillPassport</a>
+    <a class="side-link" href="dashboard.html">📊 Dashboard</a>
+    <a class="side-link" href="dashboard.html#my-passports">🛂 My passports</a>
+    <a class="side-link" href="dashboard.html#company-check">🏢 Company check</a>
+    <a class="side-link" href="pricing.html">💳 Pricing</a>
+    <a class="side-link active" href="settings.html">⚙️ Settings</a>
+    <div class="who"><b id="whoName">—</b><span id="whoEmail">—</span>
+      <button class="btn secondary small full" id="btnLogout" style="margin-top:14px">Log out</button></div>
+  </aside>
+  <main>
+    <div class="topbar"><div><h1>Settings</h1><p>Profile defaults and your demo data — all stored only in this browser.</p></div></div>
+
+    <div class="panel"><h2>Profile</h2><p class="hint">Used to pre-fill new passports. Your account email can't be changed in the demo.</p>
+      <div class="ok" id="settingsOk"></div>
+      <form id="settingsForm"><div class="form-grid">
+        <div class="field"><label for="setName">Display name</label><input id="setName" placeholder="Your name"></div>
+        <div class="field"><label for="setRole">Role / headline</label><input id="setRole" placeholder="e.g. Frontend Developer · React"></div>
+        <div class="field"><label for="setCompany">Company (for ratings)</label><input id="setCompany" placeholder="e.g. Acme Hiring"></div>
+        <div class="field"><label>Account email</label><input id="setEmail" disabled></div>
+      </div>
+      <div class="actions"><button class="btn green" type="submit">Save profile</button></div></form>
+    </div>
+
+    <div class="panel"><h2>Your data</h2>
+      <p class="hint" id="dataSummary">—</p>
+      <div class="actions">
+        <button class="btn secondary" id="btnExport" type="button">⬇ Export my data (JSON)</button>
+        <button class="btn secondary" id="btnLoadDemo" type="button">Load DEMO passport</button>
+      </div>
+    </div>
+
+    <div class="panel"><h2>Danger zone</h2>
+      <p class="hint">Reset deletes <b>all</b> SkillPassport demo data in this browser — accounts, passports, entries, checks and settings. There is no server copy and no undo.</p>
+      <div class="actions">
+        <button class="btn danger" id="btnWipe" type="button">Reset all demo data</button>
+        <button class="btn secondary" id="btnLogout2" type="button">Log out</button>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+<script>
+if(requireAuth()){
+var me=currentUser();
+$("whoName").textContent=me.name;$("whoEmail").textContent=me.email+(me.isGuest?" · DEMO guest":"");
+$("setName").value=state.settings.name||me.name;$("setRole").value=state.settings.role||"";
+$("setCompany").value=state.settings.company||"";$("setEmail").value=me.email;
+function summary(){$("dataSummary").textContent=myPassports().length+" passport(s) · "+state.checks.length+" company check(s) · "+state.users.length+" demo account(s) in this browser.";}
+summary();
+$("btnLogout").addEventListener("click",doLogout);
+$("btnLogout2").addEventListener("click",doLogout);
+$("settingsForm").addEventListener("submit",function(ev){ev.preventDefault();
+  state.settings={name:$("setName").value.trim(),role:$("setRole").value.trim(),company:$("setCompany").value.trim()};
+  if(state.settings.name)me.name=state.settings.name;
+  persist();$("whoName").textContent=me.name;showOk("settingsOk","Profile saved.");toast("Profile saved.");});
+$("btnLoadDemo").addEventListener("click",function(){loadDemo(false);summary();});
+$("btnExport").addEventListener("click",function(){
+  var data={exportedAt:new Date().toISOString(),note:"SkillPassport demo export — browser-local data only",user:{name:me.name,email:me.email},settings:state.settings,passports:myPassports(),checks:state.checks};
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="skillpassport-export.json";a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);toast("Export downloaded.");});
+$("btnWipe").addEventListener("click",function(){
+  if(!confirm("Delete ALL SkillPassport demo data in this browser? Accounts, passports, checks — everything. No undo."))return;
+  if(!confirm("Pakka? This is final. Continue?"))return;
+  Object.keys(KEYS).forEach(function(k){localStorage.removeItem(KEYS[k]);});
+  location.href="index.html";});
+}
+</script>
+</body></html>
