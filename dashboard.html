@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — SkillPassport</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<div class="dash">
+  <aside class="sidebar">
+    <a class="logo" href="index.html"><span class="logo-mark">🛂</span>SkillPassport</a>
+    <a class="side-link active" href="dashboard.html">📊 Dashboard</a>
+    <a class="side-link" href="#my-passports">🛂 My passports</a>
+    <a class="side-link" href="#add-entry">➕ Add work entry</a>
+    <a class="side-link" href="#company-check">🏢 Company check</a>
+    <a class="side-link" href="#activity">🕘 Activity</a>
+    <a class="side-link" href="pricing.html">💳 Pricing</a>
+    <a class="side-link" href="settings.html">⚙️ Settings</a>
+    <div class="who"><b id="whoName">—</b><span id="whoEmail">—</span>
+      <button class="btn secondary small full" id="btnLogout" style="margin-top:14px">Log out</button></div>
+  </aside>
+
+  <main>
+    <div class="topbar"><div><h1 id="dashTitle">Dashboard</h1>
+      <p>Your passports, evidence labels and company checks — stored only in this browser (demo).</p></div>
+      <button class="btn secondary small" id="btnLoadDemo" style="margin-left:auto">Load DEMO passport</button></div>
+
+    <div class="stats">
+      <div class="stat"><b id="stPassports">0</b><span>My passports</span></div>
+      <div class="stat"><b id="stEntries">0</b><span>Work entries</span></div>
+      <div class="stat"><b id="stVerified">0</b><span>Verified entries</span></div>
+      <div class="stat"><b id="stChecks">0</b><span>Company checks run</span></div>
+    </div>
+
+    <div class="panel" id="create-passport">
+      <h2 id="passportFormTitle">Create a passport</h2>
+      <p class="hint">One passport per role you apply for works best. You get a shareable check code instantly.</p>
+      <div class="err" id="passportErr"></div><div class="ok" id="passportOk"></div>
+      <form id="passportForm"><div class="form-grid">
+        <div class="field"><label for="pName">Full name *</label><input id="pName" placeholder="Your name" required></div>
+        <div class="field"><label for="pRole">Role / headline</label><input id="pRole" placeholder="e.g. Frontend Developer · React"></div>
+        <div class="field"><label for="pLocation">Location</label><input id="pLocation" placeholder="City, Country"></div>
+        <div class="field"><label for="pBio">Short bio</label><input id="pBio" placeholder="One honest line about your work"></div>
+      </div>
+      <div class="actions"><button class="btn green" id="passportSubmit" type="submit">Create passport</button>
+      <button class="btn secondary" id="passportCancelEdit" type="button" style="display:none">Cancel edit</button></div></form>
+    </div>
+
+    <div class="panel" id="my-passports">
+      <h2>My passports</h2><p class="hint">Share the code with companies. Public view shows exactly what they see — labels included.</p>
+      <div id="myPassports"></div>
+    </div>
+
+    <div class="panel" id="add-entry">
+      <h2 id="entryFormTitle">Add a work entry</h2>
+      <p class="hint">Honesty rule: <b>verified</b> needs a proof link anyone can open. No proof? Mark it self-claimed or unverifiable — that honesty is the point.</p>
+      <div class="err" id="entryErr"></div><div class="ok" id="entryOk"></div>
+      <form id="entryForm"><div class="form-grid">
+        <div class="field"><label for="ePassport">Passport *</label><select id="ePassport"></select></div>
+        <div class="field"><label for="eLabel">Verification label *</label>
+          <select id="eLabel"><option value="verified">● Verified · proof linked</option><option value="self-claimed" selected>● Self-claimed</option><option value="unverifiable">● Unverifiable</option></select></div>
+        <div class="field span2"><label for="eTitle">Entry title *</label><input id="eTitle" placeholder="e.g. Shipped e-commerce storefront" required></div>
+        <div class="field"><label for="eSkill">Skill</label><input id="eSkill" placeholder="e.g. React"></div>
+        <div class="field"><label for="eType">Type</label><select id="eType"><option>Project</option><option>Credential / Certificate</option><option>Employment</option><option>Open Source</option><option>Other</option></select></div>
+        <div class="field span2"><label for="eProof">Proof link (required for “verified”)</label><input id="eProof" placeholder="https://… live deployment, repo, or issuer verification page"></div>
+        <div class="field span2"><label for="eHow">How can this be checked?</label><input id="eHow" placeholder="e.g. Open the live site; repo README shows my commits"></div>
+        <div class="field span2"><label for="eDesc">Description</label><textarea id="eDesc" placeholder="What you actually did — your exact contribution"></textarea></div>
+        <div class="field"><label for="eDate">Date</label><input id="eDate" type="date"></div>
+      </div>
+      <div class="actions"><button class="btn green" id="entrySubmit" type="submit">Add entry</button>
+      <button class="btn secondary" id="entryCancelEdit" type="button" style="display:none">Cancel edit</button></div></form>
+    </div>
+
+    <div class="panel" id="public-view" style="display:none">
+      <h2>Public view</h2><p class="hint">Exactly what anyone with the code sees. No editing here.</p>
+      <div id="publicContent"></div>
+      <button class="btn secondary small" id="btnClosePublic" style="margin-top:16px">Close public view</button>
+    </div>
+
+    <div class="panel" id="company-check">
+      <h2>🏢 Company check</h2>
+      <p class="hint">Hiring? Enter a candidate's passport code to see their evidence mix, labels and interview questions. Try the DEMO code <b>SP-DEMO01</b>.</p>
+      <div class="err" id="checkErr"></div>
+      <form id="checkForm"><div class="form-grid">
+        <div class="field"><label for="checkCode">Passport code</label><input id="checkCode" placeholder="SP-XXXXXX" style="text-transform:uppercase"></div>
+        <div class="field" style="align-self:end"><button class="btn full" type="submit">Check passport</button></div>
+      </div></form>
+      <div id="checkResult" style="margin-top:20px"></div>
+      <div id="rateBox" style="display:none;margin-top:24px;border-top:1.5px dashed var(--line);padding-top:20px">
+        <h3 style="margin-bottom:12px">Rate this passport</h3>
+        <div class="err" id="rateErr"></div><div class="ok" id="rateOk"></div>
+        <div class="form-grid">
+          <div class="field"><label for="rateStars">Stars</label><select id="rateStars"><option value="5">★★★★★ 5</option><option value="4" selected>★★★★☆ 4</option><option value="3">★★★☆☆ 3</option><option value="2">★★☆☆☆ 2</option><option value="1">★☆☆☆☆ 1</option></select></div>
+          <div class="field"><label for="rateBy">Your company / name</label><input id="rateBy" placeholder="e.g. Acme Hiring"></div>
+          <div class="field span2"><label for="rateNote">Note</label><input id="rateNote" placeholder="What convinced you — or didn't"></div>
+        </div>
+        <button class="btn green" id="btnRate" type="button">Submit rating</button>
+      </div>
+    </div>
+
+    <div class="panel" id="activity">
+      <h2>🕘 Activity</h2><p class="hint">Recent checks, ratings and passports in this browser.</p>
+      <ul class="activity" id="activityList"></ul>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+<script>
+if(requireAuth()){
+var me=currentUser(),editingPassportId=null,editingEntry=null,checkedCode=null;
+$("whoName").textContent=me.name;$("whoEmail").textContent=me.email+(me.isGuest?" · DEMO guest":"");
+$("dashTitle").textContent="Namaste, "+me.name.split(" ")[0]+" 👋";
+if(!$("pName").value)$("pName").value=state.settings.name||me.name;
+if(state.settings.role)$("pRole").value=state.settings.role;
+$("btnLogout").addEventListener("click",doLogout);
+$("btnLoadDemo").addEventListener("click",function(){loadDemo(false);renderAll();});
+
+function renderStats(){var mine=myPassports(),entries=0,verified=0;
+  mine.forEach(function(p){entries+=(p.entries||[]).length;verified+=evidence(p).verified;});
+  $("stPassports").textContent=mine.length;$("stEntries").textContent=entries;
+  $("stVerified").textContent=verified;$("stChecks").textContent=state.checks.length;}
+function renderEntryOptions(){var sel=$("ePassport"),mine=myPassports(),prev=sel.value;
+  sel.innerHTML=mine.length?mine.map(function(p){return '<option value="'+esc(p.id)+'">'+esc(p.name)+" · "+esc(p.code)+"</option>";}).join(""):'<option value="">— create a passport first —</option>';
+  if(prev&&mine.some(function(p){return p.id===prev;}))sel.value=prev;}
+function renderMine(){var mine=myPassports();
+  $("myPassports").innerHTML=mine.length?mine.map(function(p){return '<div class="entry" style="margin-bottom:18px;background:#fff">'+passportHtml(p,true)+"</div>";}).join("")
+   :'<div class="empty"><p style="font-size:2rem">🛂</p><p><b>No passport yet.</b><br>Create one above, add work entries with honest labels, then share your code.</p></div>';}
+function renderActivity(){var items=[];
+  state.checks.slice(-8).reverse().forEach(function(c){items.push("<li>🏢 Checked <b>"+esc(c.code)+"</b> · "+fmtDate(c.date)+"</li>");});
+  state.passports.forEach(function(p){(p.ratings||[]).forEach(function(r){items.push('<li>⭐ <b>'+esc(r.by||"Company")+"</b> rated "+esc(p.code)+' <span class="stars">'+starsText(r.stars)+"</span> · "+fmtDate(r.date)+"</li>");});});
+  myPassports().forEach(function(p){items.push("<li>🛂 Passport <b>"+esc(p.code)+"</b> created · "+fmtDate(p.createdAt)+"</li>");});
+  $("activityList").innerHTML=items.length?items.slice(0,12).join(""):'<li>No activity yet — create a passport or run a company check.</li>';}
+function renderAll(){renderStats();renderEntryOptions();renderMine();renderActivity();}
+
+function resetPassportForm(){editingPassportId=null;$("passportForm").reset();$("pName").value=me.name;
+  $("passportFormTitle").textContent="Create a passport";$("passportSubmit").textContent="Create passport";$("passportCancelEdit").style.display="none";}
+$("passportCancelEdit").addEventListener("click",resetPassportForm);
+$("passportForm").addEventListener("submit",function(ev){ev.preventDefault();hideBox("passportErr");hideBox("passportOk");
+  var name=$("pName").value.trim();if(name.length<2){showErr("passportErr","Please enter the passport holder's name.");return;}
+  if(editingPassportId){var p=state.passports.find(function(x){return x.id===editingPassportId;});
+    if(p){p.name=name;p.role=$("pRole").value.trim();p.location=$("pLocation").value.trim();p.bio=$("pBio").value.trim();}
+    persist();showOk("passportOk","Passport updated.");resetPassportForm();}
+  else{var np={id:uid(),code:genCode(),ownerId:me.id,name:name,role:$("pRole").value.trim(),location:$("pLocation").value.trim(),bio:$("pBio").value.trim(),createdAt:new Date().toISOString(),entries:[],ratings:[],views:0};
+    state.passports.push(np);persist();showOk("passportOk","Passport created! Your check code is "+np.code+" — share it with companies.");resetPassportForm();}
+  renderAll();});
+
+function resetEntryForm(){editingEntry=null;$("entryForm").reset();$("eLabel").value="self-claimed";
+  $("entryFormTitle").textContent="Add a work entry";$("entrySubmit").textContent="Add entry";$("entryCancelEdit").style.display="none";renderEntryOptions();}
+$("entryCancelEdit").addEventListener("click",resetEntryForm);
+$("entryForm").addEventListener("submit",function(ev){ev.preventDefault();hideBox("entryErr");hideBox("entryOk");
+  var pid=$("ePassport").value,title=$("eTitle").value.trim(),label=$("eLabel").value,proof=$("eProof").value.trim();
+  if(!pid){showErr("entryErr","Create a passport first, then add entries to it.");return;}
+  if(title.length<3){showErr("entryErr","Please give the entry a clear title.");return;}
+  if(label==="verified"&&!validUrl(proof)){showErr("entryErr","“Verified” needs a valid proof link (https://…) anyone can open. No proof? Choose self-claimed — honesty is the point.");return;}
+  if(proof&&!validUrl(proof)){showErr("entryErr","Proof link must be a valid http(s) URL.");return;}
+  var p=state.passports.find(function(x){return x.id===pid;});if(!p){showErr("entryErr","Passport not found.");return;}
+  var data={title:title,skill:$("eSkill").value.trim(),type:$("eType").value,label:label,proof:proof,how:$("eHow").value.trim(),desc:$("eDesc").value.trim(),date:$("eDate").value||new Date().toISOString().slice(0,10)};
+  if(editingEntry&&editingEntry.passportId===pid){var e=p.entries.find(function(x){return x.id===editingEntry.entryId;});
+    if(e)Object.assign(e,data);showOk("entryOk","Entry updated.");}
+  else{data.id=uid();p.entries.push(data);showOk("entryOk","Entry added with label: "+label+".");}
+  persist();resetEntryForm();renderAll();});
+
+document.addEventListener("click",function(ev){
+  var t;
+  if((t=ev.target.closest("[data-copy-code]"))){copyText(t.getAttribute("data-copy-code"),"Check code copied: "+t.getAttribute("data-copy-code"));return;}
+  if((t=ev.target.closest("[data-view-public]"))){var p=findByCode(t.getAttribute("data-view-public"));
+    if(p){$("publicContent").innerHTML=passportHtml(p,false);$("public-view").style.display="block";$("public-view").scrollIntoView({behavior:"smooth"});}return;}
+  if((t=ev.target.closest("[data-edit-passport]"))){var p2=state.passports.find(function(x){return x.id===t.getAttribute("data-edit-passport");});
+    if(p2){editingPassportId=p2.id;$("pName").value=p2.name;$("pRole").value=p2.role||"";$("pLocation").value=p2.location||"";$("pBio").value=p2.bio||"";
+    $("passportFormTitle").textContent="Edit passport "+p2.code;$("passportSubmit").textContent="Save changes";$("passportCancelEdit").style.display="inline-flex";
+    $("create-passport").scrollIntoView({behavior:"smooth"});}return;}
+  if((t=ev.target.closest("[data-del-passport]"))){if(confirm("Delete this passport and all its entries? This cannot be undone.")){
+    state.passports=state.passports.filter(function(x){return x.id!==t.getAttribute("data-del-passport");});persist();renderAll();toast("Passport deleted.");}return;}
+  if((t=ev.target.closest("[data-edit-entry]"))){var parts=t.getAttribute("data-edit-entry").split(":");
+    var pp=state.passports.find(function(x){return x.id===parts[0];});var ee=pp&&(pp.entries||[]).find(function(x){return x.id===parts[1];});
+    if(pp&&ee){editingEntry={passportId:pp.id,entryId:ee.id};renderEntryOptions();$("ePassport").value=pp.id;
+    $("eTitle").value=ee.title;$("eSkill").value=ee.skill||"";$("eType").value=ee.type||"Project";$("eLabel").value=ee.label;
+    $("eProof").value=ee.proof||"";$("eHow").value=ee.how||"";$("eDesc").value=ee.desc||"";$("eDate").value=ee.date||"";
+    $("entryFormTitle").textContent="Edit work entry";$("entrySubmit").textContent="Save entry";$("entryCancelEdit").style.display="inline-flex";
+    $("add-entry").scrollIntoView({behavior:"smooth"});}return;}
+  if((t=ev.target.closest("[data-del-entry]"))){var pr=t.getAttribute("data-del-entry").split(":");
+    var p3=state.passports.find(function(x){return x.id===pr[0];});
+    if(p3&&confirm("Delete this entry?")){p3.entries=p3.entries.filter(function(x){return x.id!==pr[1];});persist();renderAll();toast("Entry deleted.");}return;}
+});
+$("btnClosePublic").addEventListener("click",function(){$("public-view").style.display="none";});
+
+function runCheck(code){hideBox("checkErr");var p=findByCode(code);
+  if(!p){showErr("checkErr","No passport found for code “"+String(code||"").trim().toUpperCase()+"” in this browser. Check the code, or load the DEMO passport.");$("checkResult").innerHTML="";$("rateBox").style.display="none";checkedCode=null;return;}
+  checkedCode=p.code;p.views=(p.views||0)+1;
+  state.checks.push({code:p.code,by:me.email,date:new Date().toISOString()});persist();
+  var qs=interviewQuestions(p).map(function(q){return "<li>"+esc(q)+"</li>";}).join("");
+  $("checkResult").innerHTML='<div class="entry" style="background:#fff">'+passportHtml(p,false)+
+    '<div style="margin-top:18px"><h4>❓ Interview questions worth asking</h4><ul style="margin:10px 0 0 20px;color:var(--muted);font-weight:600">'+qs+"</ul></div></div>";
+  $("rateBox").style.display="block";renderStats();renderActivity();}
+$("checkForm").addEventListener("submit",function(ev){ev.preventDefault();runCheck($("checkCode").value);});
+$("btnRate").addEventListener("click",function(){hideBox("rateErr");hideBox("rateOk");
+  var p=checkedCode&&findByCode(checkedCode);if(!p){showErr("rateErr","Check a passport first, then rate it.");return;}
+  var by=$("rateBy").value.trim();if(by.length<2){showErr("rateErr","Please add your company / name so the rating is accountable.");return;}
+  p.ratings=p.ratings||[];p.ratings.push({id:uid(),stars:parseInt($("rateStars").value,10),by:by,note:$("rateNote").value.trim(),date:new Date().toISOString()});
+  persist();showOk("rateOk","Rating saved on "+p.code+".");runCheck(p.code);renderMine();});
+
+renderAll();
+var q=new URLSearchParams(location.search).get("code");
+if(q){$("checkCode").value=q;runCheck(q);}
+}
+</script>
+</body></html>
