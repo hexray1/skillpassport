@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign up — SkillPassport</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><nav class="nav"><a class="logo" href="index.html"><span class="logo-mark">🛂</span>SkillPassport</a>
+<div class="nav-links"><a href="pricing.html">Pricing</a><a href="login.html">Log in</a><a class="nav-cta" href="signup.html">Sign up free</a></div></nav></header>
+<main class="auth-wrap"><div class="auth-card">
+  <h1>Create your passport</h1>
+  <p class="sub">Free for candidates, forever. Two minutes to your first evidence-labelled passport.</p>
+  <div class="err" id="signupErr"></div>
+  <form id="signupForm">
+    <div class="field"><label for="sName">Full name</label><input id="sName" autocomplete="name" placeholder="Your name" required></div>
+    <div class="field"><label for="sEmail">Email</label><input id="sEmail" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+    <div class="field"><label for="sPass">Password</label><input id="sPass" type="password" autocomplete="new-password" placeholder="At least 6 characters" required></div>
+    <button class="btn green full" type="submit">Create account → Dashboard</button>
+  </form>
+  <div class="note">Demo note: this account is stored only in your browser (localStorage). There is no server yet — don't reuse a real password here.</div>
+  <p class="auth-alt">Already have an account? <a href="login.html">Log in</a></p>
+</div></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+<script>
+if(currentUser())location.replace("dashboard.html");
+$("signupForm").addEventListener("submit",function(ev){ev.preventDefault();hideBox("signupErr");
+  var err=doSignup($("sName").value,$("sEmail").value,$("sPass").value);
+  if(err){showErr("signupErr",err);return;}
+  location.href="dashboard.html";});
+</script>
+</body></html>
