@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sign up — SkillPassport</title><link rel="stylesheet" href="styles.css"></head>
+<title>Sign up — SkillPassport</title>
+<meta name="description" content="Create a free SkillPassport account and build an evidence-labelled passport of your real work."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2748%27 fill=%27%2316A34A%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2752%27 text-anchor=%27middle%27%3E%F0%9F%9B%82%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css"></head>
 <body>
-<header><nav class="nav"><a class="logo" href="index.html"><span class="logo-mark">🛂</span>SkillPassport</a>
-<div class="nav-links"><a href="pricing.html">Pricing</a><a href="login.html">Log in</a><a class="nav-cta" href="signup.html">Sign up free</a></div></nav></header>
+<header><nav class="nav"><a class="logo" href="index.html"><span class="logo-mark">🛂</span>SkillPassport</a><button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button><div class="nav-links" id="navLinks"><a href="index.html#features">Features</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="login.html">Log in</a><a class="nav-cta active" href="signup.html">Sign up free</a></div></nav></header>
 <main class="auth-wrap"><div class="auth-card">
   <h1>Create your passport</h1>
   <p class="sub">Free for candidates, forever. Two minutes to your first evidence-labelled passport.</p>
@@ -17,6 +18,7 @@
   <div class="note">Demo note: this account is stored only in your browser (localStorage). There is no server yet — don't reuse a real password here.</div>
   <p class="auth-alt">Already have an account? <a href="login.html">Log in</a></p>
 </div></main>
+<footer><div class="wrap"><div class="footer-grid"><div><a class="logo" href="index.html"><span class="logo-mark">🛂</span>SkillPassport</a><p style="margin-top:12px;max-width:320px">Verified proof of real work in one link. Idea-stage demo — data stays in your browser; demo data is labelled DEMO. Verification status is never for sale.</p></div><div><b>Product</b><a href="index.html#features">Features</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="dashboard.html">Dashboard</a></div><div><b>Company</b><a href="about.html">About</a><a href="contact.html">Contact</a><a href="signup.html">Sign up</a><a href="login.html">Log in</a></div><div><b>Legal</b><a href="terms.html">Terms of Use</a><a href="privacy.html">Privacy Policy</a><a href="refund.html">Refund Policy</a></div></div><p style="margin-top:28px">© 2026 SkillPassport · All rights reserved · No fake green ticks, ever.</p></div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
 <script>
